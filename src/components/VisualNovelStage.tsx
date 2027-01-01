@@ -46,17 +46,17 @@ interface Props {
 }
 
 const BG_MAP: Record<SceneBg, string> = {
-  bedroom: './art/seaside.jpg',
+  bedroom: './art/bedroom.jpg',
   classroom: './art/classroom.jpg',
-  campus_night: './art/classroom.jpg',
+  campus_night: './art/campus_night.jpg',
   alley: './art/alley.jpg',
   temple: './art/temple.jpg',
   court: './art/court.jpg',
-  prison: './art/court.jpg',
+  prison: './art/prison.jpg',
   office: './art/office.jpg',
-  banquet: './art/office.jpg',
-  parliament: './art/court.jpg',
-  hospital: './art/office.jpg',
+  banquet: './art/banquet.jpg',
+  parliament: './art/parliament.jpg',
+  hospital: './art/hospital.jpg',
   seaside: './art/seaside.jpg',
 };
 
