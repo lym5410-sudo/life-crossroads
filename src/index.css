@@ -1433,3 +1433,189 @@ button {
   margin-top: 3px;
   color: #fbbf24;
 }
+
+/* ───────── 終極大字體與全載具 RWD（手機直拿／橫放・平板直拿／橫放・桌機） ───────── */
+html,
+body,
+#root,
+.app-root,
+.title-screen,
+.vn-stage,
+.ending-screen {
+  min-height: 100dvh;
+}
+
+.vn-stage {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.vn-dialogue-text {
+  font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+  line-height: 1.85;
+}
+
+.vn-choice-label {
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  line-height: 1.5;
+}
+
+.choice-hint,
+.locked-reason {
+  font-size: clamp(0.88rem, 1.3vw, 0.98rem);
+}
+
+.vn-legal-note {
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
+  line-height: 1.65;
+}
+
+.vn-speaker-plate {
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+}
+
+.form-group label {
+  font-size: 0.98rem;
+}
+
+.seg-btn {
+  font-size: 0.96rem;
+  padding: 10px 12px;
+}
+
+.origin-hint {
+  font-size: 0.88rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  font-size: 1.08rem;
+}
+
+/* 平板直拿與橫放 (641px - 1024px) */
+@media (max-width: 1024px) {
+  .title-container {
+    max-width: 92vw;
+    gap: 20px;
+  }
+  .vn-dialogue-wrapper {
+    max-width: 94vw;
+  }
+  .vn-hero-card {
+    width: 148px;
+  }
+}
+
+/* 手機直拿 (Portrait Mobile) */
+@media (max-width: 640px) {
+  .title-screen,
+  .ending-screen {
+    padding: 14px;
+    align-items: flex-start;
+  }
+  .title-panel,
+  .ending-card {
+    padding: 18px;
+  }
+  .vn-hud {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .vn-stats-row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .stat-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 4px 8px;
+    font-size: 0.86rem;
+  }
+  .vn-character-area {
+    gap: 14px;
+    padding: 8px 12px 0;
+  }
+  .vn-hero-card {
+    width: 118px;
+  }
+  .vn-dialogue-wrapper {
+    padding: 0 10px;
+    margin-bottom: 14px;
+  }
+  .vn-dialogue-box {
+    padding: 20px 16px 14px;
+  }
+  .vn-choice-btn {
+    padding: 13px 14px;
+  }
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+  .ending-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 手機／小平板橫放 (Landscape Mobile & Compact Landscape) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .title-screen,
+  .ending-screen {
+    align-items: flex-start;
+    padding: 12px 18px;
+  }
+  .title-container {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .vn-stage {
+    height: auto;
+    max-height: none;
+    min-height: 100dvh;
+  }
+  .vn-hud {
+    padding: 6px 14px;
+    gap: 6px;
+  }
+  .vn-character-area {
+    flex: 0 0 auto;
+    padding: 6px 16px 0;
+    gap: 18px;
+  }
+  .vn-hero-card {
+    width: 86px;
+    margin-bottom: 4px;
+  }
+  .vn-portrait {
+    width: 86px;
+  }
+  .vn-dialogue-wrapper {
+    margin: 4px auto 12px;
+    max-width: 96vw;
+    gap: 8px;
+  }
+  .vn-dialogue-box {
+    padding: 16px 18px 12px;
+  }
+  .vn-dialogue-text {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    min-height: auto;
+  }
+  .vn-choices-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .vn-choice-btn {
+    padding: 10px 12px;
+  }
+  .vn-choice-label {
+    font-size: 0.98rem;
+  }
+  .career-panel {
+    max-height: 68dvh;
+  }
+}

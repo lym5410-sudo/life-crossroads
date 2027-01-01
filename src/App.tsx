@@ -10,9 +10,8 @@ import {
   loadMetaSave,
   selectCareer,
   stepStory,
-  unlockNgPerk,
 } from './engine/gameEngine';
-import type { CareerDef, CharacterSetup, GameState, MetaSave, NgPerkId, StoryChoice } from './types/game';
+import type { CareerDef, CharacterSetup, GameState, MetaSave, StoryChoice } from './types/game';
 
 export function App() {
   const [meta, setMeta] = useState<MetaSave>(() => loadMetaSave());
@@ -23,11 +22,6 @@ export function App() {
   const handleStart = (setup: CharacterSetup) => {
     bgmEngine.unlockAndPlay('warm');
     setGameState(createNewGame(setup, START_NODE_ID));
-  };
-
-  const handleUnlockPerk = (perkId: NgPerkId, cost: number) => {
-    const updated = unlockNgPerk(meta, perkId, cost);
-    if (updated) setMeta(updated);
   };
 
   const handleChoose = (choice: StoryChoice) => {
@@ -73,7 +67,6 @@ export function App() {
         <TitleScreen
           meta={meta}
           onStart={handleStart}
-          onUnlockPerk={handleUnlockPerk}
           onOpenGallery={() => setShowGallery(true)}
         />
       ) : gameState.endingId ? (

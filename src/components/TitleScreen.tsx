@@ -1,33 +1,28 @@
 import React, { useState } from 'react';
-import { BookOpen, Check, Lock, Play, Sparkles, Zap } from 'lucide-react';
+import { BookOpen, Play } from 'lucide-react';
 import {
   FAMILY_STRUCTURE_META,
   FAMILY_WEALTH_META,
-  NG_PERKS,
   PARENTING_STYLE_META,
 } from '../data/metadata';
 import type {
   CharacterSetup,
   FamilyStructure,
   FamilyWealth,
-  GameMode,
   Gender,
   MetaSave,
-  NgPerkId,
   ParentingStyle,
 } from '../types/game';
 
 interface Props {
   meta: MetaSave;
   onStart: (setup: CharacterSetup) => void;
-  onUnlockPerk: (perkId: NgPerkId, cost: number) => void;
   onOpenGallery: () => void;
 }
 
 export const TitleScreen: React.FC<Props> = ({
   meta,
   onStart,
-  onUnlockPerk,
   onOpenGallery,
 }) => {
   const [name, setName] = useState('林小路');
@@ -35,14 +30,6 @@ export const TitleScreen: React.FC<Props> = ({
   const [familyStructure, setFamilyStructure] = useState<FamilyStructure>('two_parent');
   const [familyWealth, setFamilyWealth] = useState<FamilyWealth>('middle');
   const [parentingStyle, setParentingStyle] = useState<ParentingStyle>('democratic');
-  const [mode, setMode] = useState<GameMode>('standard');
-  const [selectedPerks, setSelectedPerks] = useState<NgPerkId[]>(meta.unlockedPerks);
-
-  const togglePerk = (id: NgPerkId) => {
-    setSelectedPerks((prev) =>
-      prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id],
-    );
-  };
 
   const handleGenderChange = (nextGender: Gender) => {
     setGender(nextGender);
@@ -61,7 +48,7 @@ export const TitleScreen: React.FC<Props> = ({
           <div className="title-badge">台灣寫實戲劇化 × 日系視覺小說</div>
           <h1>人生十字路</h1>
           <p className="title-subtitle">
-            從出生家庭與管教方式開始，歷經校園、叛逆、戀愛婚姻與職場風暴。每個選擇都會改變你的人生與容貌。
+            從出生家庭與管教方式開始，歷經求學、升學、職涯、感情與人生風暴。每一個選擇，都將真實改寫你接下來的命運與結局。
           </p>
 
           <div className="title-portrait-preview">
@@ -81,9 +68,9 @@ export const TitleScreen: React.FC<Props> = ({
           </div>
 
           <div className="title-meta-bar">
-            <span>已遊玩 {meta.playCount} 輪</span>
+            <span>已體驗 {meta.playCount} 段人生</span>
             <span>・</span>
-            <span>前世記憶點數：{meta.karmaPoints} pt</span>
+            <span>已收集 {meta.unlockedEndings.length} 種結局</span>
           </div>
         </div>
 
@@ -173,81 +160,6 @@ export const TitleScreen: React.FC<Props> = ({
             <p className="origin-hint">{PARENTING_STYLE_META[parentingStyle].desc}</p>
           </div>
 
-          <div className="form-group">
-            <label>遊玩節奏模式</label>
-            <div className="mode-grid">
-              <button
-                type="button"
-                className={`mode-card ${mode === 'standard' ? 'active' : ''}`}
-                onClick={() => setMode('standard')}
-              >
-                <div className="mode-title">
-                  <Sparkles size={16} /> 標準人生
-                </div>
-                <p>完整體驗童年、校園、8+9、戀愛婚姻與職場細節</p>
-              </button>
-              <button
-                type="button"
-                className={`mode-card ${mode === 'fast' ? 'active' : ''}`}
-                onClick={() => setMode('fast')}
-              >
-                <div className="mode-title">
-                  <Zap size={16} /> 快刷多周目
-                </div>
-                <p>跳過日常過渡，直奔關鍵分歧與結局解鎖</p>
-              </button>
-            </div>
-          </div>
-
-          <div className="form-group">
-            <div className="perk-header">
-              <label>二周目繼承天賦</label>
-              <span className="karma-pill">{meta.karmaPoints} pt</span>
-            </div>
-            <div className="perk-grid">
-              {NG_PERKS.map((perk) => {
-                const isUnlocked = meta.unlockedPerks.includes(perk.id);
-                const isActive = selectedPerks.includes(perk.id);
-                const canAfford = meta.karmaPoints >= perk.cost;
-                return (
-                  <div
-                    key={perk.id}
-                    className={`perk-item ${isUnlocked ? 'unlocked' : 'locked'} ${
-                      isActive ? 'selected' : ''
-                    }`}
-                    onClick={() => {
-                      if (isUnlocked) togglePerk(perk.id);
-                    }}
-                  >
-                    <div className="perk-item-top">
-                      <strong>{perk.title}</strong>
-                      {isUnlocked ? (
-                        <span className="perk-status">
-                          {isActive ? <Check size={14} /> : null}
-                          {isActive ? '已啟用' : '點擊啟用'}
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          className="unlock-btn"
-                          disabled={!canAfford}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onUnlockPerk(perk.id, perk.cost);
-                            setSelectedPerks((prev) => [...prev, perk.id]);
-                          }}
-                        >
-                          <Lock size={12} /> {perk.cost} pt
-                        </button>
-                      )}
-                    </div>
-                    <p>{perk.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
           <div className="title-actions">
             <button
               type="button"
@@ -259,17 +171,15 @@ export const TitleScreen: React.FC<Props> = ({
                   familyStructure,
                   familyWealth,
                   parentingStyle,
-                  mode,
-                  activePerks: selectedPerks.filter((p) =>
-                    meta.unlockedPerks.includes(p),
-                  ),
+                  mode: 'standard',
+                  activePerks: [],
                 })
               }
             >
-              <Play size={18} /> 踏上人生十字路
+              <Play size={20} /> 踏上人生十字路
             </button>
             <button type="button" className="btn-secondary" onClick={onOpenGallery}>
-              <BookOpen size={18} /> 結局與成就圖鑑
+              <BookOpen size={20} /> 人生收集圖鑑
             </button>
           </div>
         </div>
