@@ -171,6 +171,7 @@ export const CH1_NODES: StoryNode[] = [
     speaker: '旁白',
     portrait: 'protagonist',
     mood: 'tense',
+    legalNote: '校園霸凌不只是「開玩笑」，嚴重肢體或言語侵害除校規懲處外，亦可能構成《刑法》公然侮辱、傷害罪，並須由法定代理人負擔民事賠償責任。',
     text: '午休時間的走廊轉角，幾個高年級男生正把轉學生圍在牆邊，搶走對方的鉛筆盒並嘲笑他的穿著。旁邊沒有老師經過，你剛好撞見這一幕。',
     choices: [
       {

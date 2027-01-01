@@ -34,9 +34,9 @@ export const COMPANION_META: Record<
     accent: '#0d9488',
   },
   brother_hao: {
-    name: '阿豪哥',
-    role: '宮廟陣頭・街頭大哥',
-    desc: '在廟口照顧許多中輟與叛逆少年，講義氣，但行事游走法律邊緣。',
+    name: '阿豪',
+    role: '不良堂口幹部',
+    desc: '假借地方聚會名義吸收中輟少年的幫派分子，表面講義氣，實則將年輕人推向違法深淵。',
     accent: '#dc2626',
   },
   senpai_wu: {
@@ -50,16 +50,16 @@ export const COMPANION_META: Record<
 export const SKILL_META: Record<SkillId, { name: string; desc: string }> = {
   eloquence: { name: '清晰口才', desc: '面試、談判與說服他人時更容易取得優勢。' },
   grit: { name: '鋼鐵抗壓', desc: '面對挫折、霸凌或低潮時較不容易崩潰。' },
-  street_smart: { name: '街頭生存', desc: '看懂江湖規矩與地下陷阱，避免成為替死鬼。' },
+  street_smart: { name: '街頭警覺', desc: '看穿地下陷阱與話術，避免被不法集團利用成替死鬼。' },
   coding: { name: '技術專長', desc: '掌握數位與工程實作能力，職場起薪大幅提升。' },
   law_sense: { name: '法律常識', desc: '懂得保護自己權益，也清楚觸法的真實代價。' },
   self_control: { name: '高度自律', desc: '面對成癮物與不當誘惑時，能守住最後底線。' },
-  martial_spirit: { name: '陣頭膽識', desc: '在衝突場合氣場十足，但也容易引來幫派注目。' },
+  martial_spirit: { name: '衝動血氣', desc: '容易意氣用事捲入街頭衝突，反而成為幫派利用的對象。' },
 };
 
 export const ITEM_META: Record<ItemId, { name: string; desc: string; isNegative?: boolean }> = {
   honor_cert: { name: '模範生獎狀', desc: '小學時期的榮譽，提醒你曾經有過單純的努力。' },
-  mod_scooter: { name: '改裝白牌車', desc: '深夜炸街的象徵，讓你快速移動也容易被開單攔檢。' },
+  mod_scooter: { name: '違規改裝機車', desc: '噪音擾民且違法改裝，不僅易生車禍，更會遭警方開單扣車。', isNegative: true },
   club_trophy: { name: '全國競賽獎盃', desc: '高中社團與專題的心血結晶，升學與求職的強力加分。' },
   criminal_record: {
     name: '前科紀錄',
@@ -67,7 +67,7 @@ export const ITEM_META: Record<ItemId, { name: string; desc: string; isNegative?
     isNegative: true,
   },
   savings_book: { name: '第一桶金存摺', desc: '靠自己存下的緊急預備金，面對風浪更有底氣。' },
-  temple_amulet: { name: '宮廟平安符', desc: '阿豪哥給你的香火袋，上面寫著「義氣」二字。' },
+  temple_amulet: { name: '堂口舊信物', desc: '當年誤入不良堂口留下的物品，提醒自己不可再被假義氣利用。', isNegative: true },
   family_photo: { name: '泛黃全家福', desc: '無論走得多遠，家人始終是你心底最柔軟的牽掛。' },
 };
 

@@ -24,7 +24,7 @@ export const CAREER_DOMAINS: Record<CareerDomain, { label: string; icon: string;
   creative: { label: '文創與媒體', icon: '🎨', desc: '設計、記者、影視、遊戲美術與自媒體' },
   trades: { label: '技職與餐飲', icon: '🔧', desc: '主廚、水電、汽車技師、室內裝修與烘焙' },
   public: { label: '軍警與公職', icon: '🛡️', desc: '警察、消防、教師、公務員與職業軍人' },
-  shadow: { label: '街頭與灰色產業', icon: '🌑', desc: '地下討債、八大經紀、偏門仲介與高風險暴利' },
+  shadow: { label: '基層臨時工與高風險違法陷阱', icon: '⚠️', desc: '無學歷門檻的臨時勞務，以及伴隨刑責與沒收風險的不法陷阱（非正當職業）' },
 };
 
 export const CAREERS: CareerDef[] = [
@@ -90,13 +90,13 @@ export const CAREERS: CareerDef[] = [
   { id: 'c_career_soldier', name: '職業軍官／士官長', domain: 'public', salary: 120000, minEdu: 'hs_voc', minSkill: 30, forbidCriminalRecord: true, desc: '薪資福利穩定，退役後享有終身俸或輔導轉業。' },
   { id: 'c_postal', name: '郵局投遞士／櫃檯專員', domain: 'public', salary: 88000, minEdu: 'hs_voc', minSkill: 28, forbidCriminalRecord: true, desc: '準時上下班、風評極佳的國營事業職缺。' },
 
-  // 8. 街頭與灰色產業 (6)
-  { id: 'c_night_manager', name: '夜店／八大場所經紀主管', domain: 'shadow', salary: 180000, minEdu: 'none', minShadow: 30, desc: '紙醉金迷的夜生活管理職，賺得快但每天面對酒客衝突。' },
-  { id: 'c_debt_collector', name: '民間債務協商／討債專員', domain: 'shadow', salary: 150000, minEdu: 'none', minShadow: 35, desc: '游走在恐嚇與合法催收的灰色邊緣。' },
-  { id: 'c_gambling_agent', name: '地下博弈網站代理商', domain: 'shadow', salary: 260000, minEdu: 'none', minShadow: 45, desc: '抽取賭客水錢的暴利生意，隨時可能被刑事局破門查抄。' },
-  { id: 'c_temple_organizer', name: '宮廟陣頭團長／地方角頭', domain: 'shadow', salary: 130000, minEdu: 'none', minShadow: 28, desc: '掌握地方動員能量與廟會資源，未來甚至有機會洗白選里長。' },
-  { id: 'c_gray_broker', name: '地下匯兌與人頭仲介', domain: 'shadow', salary: 210000, minEdu: 'none', minShadow: 50, desc: '協助洗錢與規避金管會查核，極高機率吃上重罪官司。' },
-  { id: 'c_day_laborer', name: '日領臨時粗工（無門檻退路）', domain: 'shadow', salary: 65000, minEdu: 'none', desc: '不問學歷也不查良民證，當天做當天領現金糊口。' },
+  // 8. 基層臨時工與高風險違法陷阱 (6)
+  { id: 'c_night_manager', name: '夜場外圍拉客雜工（高風險）', domain: 'shadow', salary: 58000, minEdu: 'none', minShadow: 30, desc: '日夜顛倒、經常捲入酒客鬥毆與警方臨檢，薪水多半消耗在抽成與罰款。' },
+  { id: 'c_debt_collector', name: '非法暴力討債跑腿（違法陷阱）', domain: 'shadow', salary: 62000, minEdu: 'none', minShadow: 35, desc: '觸犯《刑法》恐嚇與強制罪，隨時可能被移送法辦並留下前科。' },
+  { id: 'c_gambling_agent', name: '地下博弈機房基層（違法陷阱）', domain: 'shadow', salary: 68000, minEdu: 'none', minShadow: 45, desc: '觸犯《刑法》賭博罪與洗錢罪，表面高抽成實則隨時被查抄沒收所得。' },
+  { id: 'c_temple_organizer', name: '不法堂口圍事雜工（違法陷阱）', domain: 'shadow', salary: 55000, minEdu: 'none', minShadow: 28, desc: '被不良分子利用充當衝突人頭，出事時往往由底層獨自背鍋坐牢。' },
+  { id: 'c_gray_broker', name: '非法地下匯兌人頭（違法陷阱）', domain: 'shadow', salary: 60000, minEdu: 'none', minShadow: 50, desc: '違反《銀行法》與《洗錢防制法》，不僅重判還面臨鉅額罰金。' },
+  { id: 'c_day_laborer', name: '日領臨時粗工（合法基層退路）', domain: 'shadow', salary: 65000, minEdu: 'none', desc: '不問學歷的合法勞力工作，雖然辛苦流汗，但每一分錢都清白踏實。' },
 ];
 
 export function checkCareerEligibility(

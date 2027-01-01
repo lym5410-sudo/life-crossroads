@@ -90,6 +90,7 @@ export interface StoryNode {
   portrait: PortraitId;
   mood?: 'calm' | 'tense' | 'warm' | 'dark' | 'hopeful';
   fastSkip?: boolean;
+  legalNote?: string;
   text: string | ((state: GameState) => string);
   choices: StoryChoice[];
 }

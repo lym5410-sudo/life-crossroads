@@ -181,6 +181,7 @@ export const ROUTE_POLITICS_NODES: StoryNode[] = [
     speaker: '營建廠商代表',
     portrait: 'senpai_wu',
     mood: 'dark',
+    legalNote: '《貪污治罪條例》規定公務員或民代收受賄賂、護航圖利者，最重可處無期徒刑或七年以上有期徒刑，且所有不法所得依法全數沒收。',
     text: '你成為委員會召集人，手握數十億預算審查大權。建商送來偷工減料的校舍耐震工程追加預算並承諾三成回扣；同時吹哨者把黑心食安工廠的證據塞進你信箱。',
     choices: [
       {
@@ -192,9 +193,9 @@ export const ROUTE_POLITICS_NODES: StoryNode[] = [
       },
       {
         id: 'c_polp_kickback',
-        label: '護航預算過關收下三成回扣，順手替財團壓下食安新聞',
-        hint: '現金 +4,000,000、暗影 +28、聲望 -28｜將觸發廉政署搜索！',
-        effects: { stats: { cash: 4000000, shadow: 28, rep: -28 }, setFlags: { corrupt_politician: true } },
+        label: '護航預算過關收下回扣，順手替財團壓下食安新聞',
+        hint: '暗影 +28、聲望 -28｜將觸發廉政署拂曉搜索與貪污起訴！',
+        effects: { stats: { shadow: 28, rep: -28 }, setFlags: { corrupt_politician: true } },
         next: 'n_pol_anti_corruption',
       },
     ],
@@ -207,27 +208,26 @@ export const ROUTE_POLITICS_NODES: StoryNode[] = [
     speaker: '特偵檢察官',
     portrait: 'police',
     mood: 'dark',
-    text: '清晨六點，廉政署與檢察官持搜索票直接破門：「你涉嫌貪污治罪條例收受工程回扣與洗錢，請跟我們回署說明！」媒體 SNG 車已經包圍了你家樓下。',
+    legalNote: '法律之前人人平等，貪污罪犯無法靠金錢擺平刑責；除褫奪公權、喪失政治前途外，所有不法所得均依法查扣沒收。',
+    text: '清晨六點，廉政署與檢察官持搜索票直接破門：「你涉嫌貪污治罪條例收受工程回扣與洗錢，所有不法金流帳戶已全面凍結！」媒體 SNG 車已經包圍了你家樓下。',
     choices: [
       {
         id: 'c_polac_jail',
-        label: '金流鐵證如山且拒絕認罪，遭法院裁定羈押並判重刑定讞',
-        hint: '直接進入「貪腐入獄・身敗名裂」結局',
+        label: '拒不認罪且試圖串證，遭法院裁定羈押禁見並重判入獄定讞',
+        hint: '不法所得沒收、直接進入「貪腐入獄・身敗名裂」結局',
         effects: {
-          stats: { rep: -35, shadow: 20 },
+          stats: { rep: -35, shadow: 20, cash: -2000000 },
           addItems: ['criminal_record'],
           setFlags: { impeached_prison: true },
         },
         next: 'ENDING',
       },
       {
-        id: 'c_polac_bail',
-        label: '動用龐大資產與頂級律師團天價交保，被迫辭職轉入幕後操盤',
-        hint: '需現金 ≥ 2,500,000｜現金 -2,500,000、獲得「前科紀錄」',
-        condition: (s) => s.stats.cash >= 2500000,
-        lockedReason: '現金不足 2,500,000 支付交保與律師費',
+        id: 'c_polac_confess',
+        label: '坦白認罪並全數繳回犯罪所得，辭去公職、服刑出獄後面對社會譴責',
+        hint: '褫奪公權、資產依法沒收、留下前科紀錄',
         effects: {
-          stats: { cash: -2500000, rep: -20, shadow: 15 },
+          stats: { cash: -2000000, rep: -25, shadow: -5, hp: -10 },
           addItems: ['criminal_record'],
           setFlags: { corrupt_politician: true },
         },

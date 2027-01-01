@@ -194,12 +194,13 @@ export const CH3_NODES: StoryNode[] = [
   {
     id: 'n_street_deep',
     age: 20,
-    stageLabel: '地下邊緣・20歲',
+    stageLabel: '毒品與重罪誘惑・20歲',
     bg: 'temple',
-    speaker: '阿豪哥',
+    speaker: '阿豪',
     portrait: 'brother_hao',
     mood: 'dark',
-    text: '二十歲這年，廟口的堂口開始接起地下錢莊討債與「特殊藥丸」轉運的生意。阿豪哥把一包白色粉末推到桌上：「這批貨送一趟五萬，壓力大自己也能來一口放鬆。」',
+    legalNote: '依《毒品危害防制條例》，運輸或販賣二級毒品最重可處無期徒刑或十年以上有期徒刑；施用毒品更會造成不可逆的大腦與器官損傷，絕無「試一口沒關係」的僥倖。',
+    text: '二十歲這年，不良堂口開始接起地下討債與「特殊藥丸／毒咖啡包」轉運的生意。阿豪把一包白色粉末推到桌上：「這批貨送一趟五萬，壓力大自己也能來一口放鬆。」',
     choices: [
       {
         id: 'c_drugs_take',

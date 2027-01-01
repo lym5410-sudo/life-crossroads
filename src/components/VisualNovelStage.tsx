@@ -216,6 +216,15 @@ export const VisualNovelStage: React.FC<Props> = ({
           {isTyping && (
             <div className="vn-skip-hint">點擊對話框快速顯示全文</div>
           )}
+          {node.legalNote && (
+            <div className="vn-legal-note">
+              <ShieldAlert size={16} />
+              <span>
+                <strong>【法治與生命教育提醒】</strong>
+                {node.legalNote}
+              </span>
+            </div>
+          )}
         </div>
 
         {node.id === 'n_choose_career' || node.id === 'n_midlife_job_change' ? (
