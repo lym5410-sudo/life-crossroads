@@ -307,25 +307,31 @@ export const VisualNovelStage: React.FC<Props> = ({
 
               <section className="drawer-section">
                 <h4>
-                  <Users size={15} /> 關鍵夥伴好感度
+                  <Users size={15} /> 關鍵夥伴好感度 (
+                  {(Object.keys(COMPANION_META) as CompanionId[]).filter(
+                    (c) => state.companions[c] !== 0,
+                  ).length}
+                  /{Object.keys(COMPANION_META).length})
                 </h4>
-                {(Object.keys(COMPANION_META) as CompanionId[]).map((cid) => {
-                  const cm = COMPANION_META[cid];
-                  const val = state.companions[cid];
-                  return (
-                    <div key={cid} className="companion-row">
-                      <div className="companion-info">
-                        <strong>{cm.name}</strong>
-                        <span>{cm.role}</span>
+                {(Object.keys(COMPANION_META) as CompanionId[])
+                  .sort((a, b) => Math.abs(state.companions[b]) - Math.abs(state.companions[a]))
+                  .map((cid) => {
+                    const cm = COMPANION_META[cid];
+                    const val = state.companions[cid];
+                    return (
+                      <div key={cid} className="companion-row">
+                        <div className="companion-info">
+                          <strong>{cm.name}</strong>
+                          <span>{cm.role}</span>
+                        </div>
+                        <div className="companion-score">
+                          <span style={{ color: val >= 0 ? cm.accent : '#ef4444' }}>
+                            {val > 0 ? `+${val}` : val}
+                          </span>
+                        </div>
                       </div>
-                      <div className="companion-score">
-                        <span style={{ color: val >= 0 ? cm.accent : '#ef4444' }}>
-                          {val > 0 ? `+${val}` : val}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
               </section>
 
               <section className="drawer-section">

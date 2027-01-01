@@ -73,7 +73,7 @@ export const ROUTE_UNDERWORLD_NODES: StoryNode[] = [
           stats: { shadow: 25, rep: -22 },
           setFlags: { gang_boss_path: true, police_target: true },
         },
-        next: 'n_uw_police_sweep',
+        next: 'n_comp_li_ultimatum',
       },
     ],
   },

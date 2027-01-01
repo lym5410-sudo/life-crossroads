@@ -81,7 +81,7 @@ export const CH1_NODES: StoryNode[] = [
         condition: (s) => s.stats.cash >= 3000,
         lockedReason: '家中現金不足 3,000',
         effects: { stats: { cash: -3000, skill: 8, hp: -3 } },
-        next: 'n_elem_pet',
+        next: 'n_comp_mei_soup',
       },
       {
         id: 'c_cram_library',
@@ -89,7 +89,7 @@ export const CH1_NODES: StoryNode[] = [
         tag: '日常',
         hint: '學識 +5、聲望 +3、不花一毛錢',
         effects: { stats: { skill: 5, rep: 3 } },
-        next: 'n_elem_pet',
+        next: 'n_comp_mei_soup',
       },
       {
         id: 'c_cram_help',
@@ -97,7 +97,7 @@ export const CH1_NODES: StoryNode[] = [
         tag: '正道',
         hint: '現金 +1,800、聲望 +5、體力 -4',
         effects: { stats: { cash: 1800, rep: 5, hp: -4 } },
-        next: 'n_elem_pet',
+        next: 'n_comp_mei_soup',
       },
       {
         id: 'c_cram_wander',
@@ -105,7 +105,7 @@ export const CH1_NODES: StoryNode[] = [
         tag: '叛逆',
         hint: '暗影 +8、現金 -300、健康 -2',
         effects: { stats: { shadow: 8, cash: -300, hp: -2, rep: -4 } },
-        next: 'n_elem_pet',
+        next: 'n_comp_mei_soup',
       },
     ],
   },

@@ -5,7 +5,17 @@ export type CompanionId =
   | 'zhou_zixuan'
   | 'teacher_chen'
   | 'brother_hao'
-  | 'senpai_wu';
+  | 'senpai_wu'
+  | 'lin_yuxuan'
+  | 'chen_siying'
+  | 'zhang_kaixiang'
+  | 'xu_manling'
+  | 'gao_zhiwei'
+  | 'ye_xinru'
+  | 'wang_dehua'
+  | 'li_jiaying'
+  | 'he_junhao'
+  | 'grandma_mei';
 
 export type SkillId =
   | 'eloquence'

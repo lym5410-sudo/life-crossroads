@@ -92,6 +92,16 @@ const NPC_THEMES: Record<
   teacher_chen: { primary: '#2dd4bf', secondary: '#0f766e', badge: '陳老師' },
   brother_hao: { primary: '#f87171', secondary: '#b91c1c', badge: '阿豪哥' },
   senpai_wu: { primary: '#a78bfa', secondary: '#6d28d9', badge: '吳前輩' },
+  lin_yuxuan: { primary: '#38bdf8', secondary: '#0284c7', badge: '林宇軒' },
+  chen_siying: { primary: '#34d399', secondary: '#059669', badge: '陳思穎' },
+  zhang_kaixiang: { primary: '#818cf8', secondary: '#4338ca', badge: '張凱翔' },
+  xu_manling: { primary: '#fbbf24', secondary: '#d97706', badge: '許曼玲' },
+  gao_zhiwei: { primary: '#fb923c', secondary: '#c2410c', badge: '高志偉' },
+  ye_xinru: { primary: '#fb7185', secondary: '#be123c', badge: '葉心如' },
+  wang_dehua: { primary: '#f59e0b', secondary: '#b45309', badge: '王師傅' },
+  li_jiaying: { primary: '#6366f1', secondary: '#3730a3', badge: '李檢察官' },
+  he_junhao: { primary: '#22d3ee', secondary: '#0e7490', badge: '何俊豪' },
+  grandma_mei: { primary: '#f472b6', secondary: '#be185d', badge: '阿梅姨' },
   police: { primary: '#94a3b8', secondary: '#334155', badge: '執法司法' },
 };
 

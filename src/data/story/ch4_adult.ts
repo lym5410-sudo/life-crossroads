@@ -435,7 +435,7 @@ export const CH4_NODES: StoryNode[] = [
         tag: '正道',
         hint: '現金 -350,000、聲望 +12、體力 -6',
         effects: { stats: { cash: -350000, rep: 12, hp: -6 } },
-        next: 'n_sibling_estate',
+        next: 'n_comp_zhang_scam_shield',
       },
       {
         id: 'c_pi_quit',
@@ -443,7 +443,7 @@ export const CH4_NODES: StoryNode[] = [
         tag: '救贖',
         hint: '體力 -18、聲望 +15、現金 -120,000',
         effects: { stats: { hp: -18, rep: 15, cash: -120000 } },
-        next: 'n_sibling_estate',
+        next: 'n_comp_zhang_scam_shield',
       },
       {
         id: 'c_pi_avoid',
@@ -451,7 +451,7 @@ export const CH4_NODES: StoryNode[] = [
         tag: '叛逆',
         hint: '暗影 +14、聲望 -15、現金 -50,000',
         effects: { stats: { shadow: 14, rep: -15, cash: -50000 } },
-        next: 'n_sibling_estate',
+        next: 'n_comp_zhang_scam_shield',
       },
     ],
   },
@@ -507,7 +507,7 @@ export const CH4_NODES: StoryNode[] = [
         condition: (s) => s.skills.includes('law_sense') || s.skills.includes('self_control'),
         lockedReason: '需要法律常識或高度自律',
         effects: { stats: { rep: 10, cash: 50000 } },
-        next: 'n_midlife_hobby',
+        next: 'n_comp_ye_expose',
       },
       {
         id: 'c_msb_bank',
@@ -515,7 +515,7 @@ export const CH4_NODES: StoryNode[] = [
         tag: '日常',
         hint: '行員成功攔阻詐騙，保住存款（聲望 +4）',
         effects: { stats: { rep: 4 } },
-        next: 'n_midlife_hobby',
+        next: 'n_comp_ye_expose',
       },
       {
         id: 'c_msb_transfer',
@@ -523,7 +523,7 @@ export const CH4_NODES: StoryNode[] = [
         tag: '風險',
         hint: '現金 -800,000、體力 -15｜畢生積蓄一夕蒸發！',
         effects: { stats: { cash: -800000, hp: -15 } },
-        next: 'n_midlife_hobby',
+        next: 'n_comp_ye_expose',
       },
     ],
   },

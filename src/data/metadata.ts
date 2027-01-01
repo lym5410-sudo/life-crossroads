@@ -45,6 +45,66 @@ export const COMPANION_META: Record<
     desc: '見過大風大浪的職場老鳥，只提拔肯扛責任、守信用的人。',
     accent: '#7c3aed',
   },
+  lin_yuxuan: {
+    name: '林宇軒',
+    role: '實驗室戰友・科技研發夥伴',
+    desc: '專注技術與開源精神的工程師，總在深夜陪你除錯、一起打造理想產品。',
+    accent: '#0284c7',
+  },
+  chen_siying: {
+    name: '陳思穎',
+    role: '急診護理師・醫療守護者',
+    desc: '在第一線搶救生命的護理師，總是溫柔又堅定地提醒你照顧身體與珍惜生命。',
+    accent: '#10b981',
+  },
+  zhang_kaixiang: {
+    name: '張凱翔',
+    role: '法扶律師・法治防詐後盾',
+    desc: '專攻弱勢扶助與防詐訴訟的律師，用法律知識替無助者撐起保護傘。',
+    accent: '#6366f1',
+  },
+  xu_manling: {
+    name: '許曼玲',
+    role: '青少年社工師・輔導支柱',
+    desc: '長駐少年輔導與更生關懷的社工師，相信每一個迷途的孩子都值得再一次機會。',
+    accent: '#f59e0b',
+  },
+  gao_zhiwei: {
+    name: '高志偉',
+    role: '創業合夥人・商場戰友',
+    desc: '充滿野心與行動力的創業搭檔，與你共患難，也在利益面前考驗彼此的初心。',
+    accent: '#ea580c',
+  },
+  ye_xinru: {
+    name: '葉心如',
+    role: '深度調查記者・揭弊戰友',
+    desc: '追查食安與政商弊案不手軟的記者，堅信陽光是最好的防腐劑。',
+    accent: '#e11d48',
+  },
+  wang_dehua: {
+    name: '王德華',
+    role: '資深水電裝修師傅・技職恩師',
+    desc: '滿手老繭的老師傅，手把手教你靠真本事吃飯，絕不偷工減料。',
+    accent: '#d97706',
+  },
+  li_jiaying: {
+    name: '李佳穎',
+    role: '清廉檢察官・反貪防線',
+    desc: '剛正不阿的檢察官，面對黑金與關說絕不妥協，是守護法治的最後防線。',
+    accent: '#4f46e5',
+  },
+  he_junhao: {
+    name: '何俊豪',
+    role: '政壇改革盟友・選戰搭檔',
+    desc: '主張公開透明與青年參政的改革派夥伴，在權力泥淖中與你互相監督。',
+    accent: '#0891b2',
+  },
+  grandma_mei: {
+    name: '阿梅姨',
+    role: '社區關懷長輩・鄰里暖陽',
+    desc: '巷口雜貨店與社區據點的靈魂人物，從你小時候的熱湯一路守護到銀髮共居。',
+    accent: '#ec4899',
+  },
 };
 
 export const SKILL_META: Record<SkillId, { name: string; desc: string }> = {

@@ -13,6 +13,7 @@ import { ROUTE_POLITICS_NODES } from './story/route_politics';
 import { ROUTE_SAME_SEX_NODES } from './story/route_same_sex';
 import { ROUTE_SINGLE_NODES } from './story/route_single';
 import { ROUTE_UNDERWORLD_NODES } from './story/route_underworld';
+import { COMPANION_ARC_NODES } from './story/companions_arcs';
 
 export const START_NODE_ID = 'n_birth';
 
@@ -31,6 +32,7 @@ export const STORY_NODES: StoryNode[] = [
   ...ROUTE_SAME_SEX_NODES,
   ...ROUTE_SINGLE_NODES,
   ...ROUTE_UNDERWORLD_NODES,
+  ...COMPANION_ARC_NODES,
 ];
 
 export const STORY_NODES_BY_ID: Record<string, StoryNode> = Object.fromEntries(

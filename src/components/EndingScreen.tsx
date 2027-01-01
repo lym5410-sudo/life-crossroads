@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { Award, BookOpen, Clock, RotateCcw } from 'lucide-react';
+import React, { useCallback, useState } from 'react';
+import { Award, BookOpen, Clock, Film, RotateCcw } from 'lucide-react';
 import { ACHIEVEMENTS, ENDINGS, composeCausalEpilogue } from '../data/endings';
 import { STAT_META } from '../data/metadata';
 import type { GameState, StatKey } from '../types/game';
+import { EndingAnimation } from './EndingAnimation';
 
 interface Props {
   state: GameState;
@@ -15,12 +16,24 @@ export const EndingScreen: React.FC<Props> = ({
   onRestart,
   onOpenGallery,
 }) => {
+  const [showAnimation, setShowAnimation] = useState(true);
   const [showLog, setShowLog] = useState(false);
   const ending = ENDINGS.find((e) => e.id === state.endingId) ?? ENDINGS[0];
   const causalText = composeCausalEpilogue(ending, state);
   const unlockedAchs = ACHIEVEMENTS.filter((a) =>
     state.newlyUnlockedAchievements.includes(a.id),
   );
+  const handleAnimComplete = useCallback(() => setShowAnimation(false), []);
+
+  if (showAnimation) {
+    return (
+      <EndingAnimation
+        state={state}
+        ending={ending}
+        onComplete={handleAnimComplete}
+      />
+    );
+  }
 
   return (
     <div
@@ -109,6 +122,13 @@ export const EndingScreen: React.FC<Props> = ({
         <div className="ending-actions">
           <button type="button" className="btn-primary" onClick={onRestart}>
             <RotateCcw size={20} /> 重新體驗一段新人生
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setShowAnimation(true)}
+          >
+            <Film size={20} /> 重播 5 秒結局動畫
           </button>
           <button type="button" className="btn-secondary" onClick={onOpenGallery}>
             <BookOpen size={20} /> 查看人生收集圖鑑

@@ -330,7 +330,7 @@ export const CH5_EXT_NODES: StoryNode[] = [
         label: '笑著闔上相簿，起身去海邊走走看夕陽',
         hint: '走向人生最後的風景',
         effects: { stats: { rep: 4 } },
-        next: 'n_final_peace_walk',
+        next: 'n_comp_chen_palliative',
       },
     ],
   },

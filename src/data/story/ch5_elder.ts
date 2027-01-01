@@ -121,7 +121,7 @@ export const CH5_NODES: StoryNode[] = [
         tag: '正道',
         hint: '健康 +10、現金 -60,000、習得「鋼鐵抗壓」',
         effects: { stats: { hp: 10, cash: -60000 }, addSkills: ['grit'] },
-        next: 'n_chronic_meds',
+        next: 'n_comp_mei_cohousing',
       },
       {
         id: 'c_sf_rest',
@@ -129,7 +129,7 @@ export const CH5_NODES: StoryNode[] = [
         tag: '日常',
         hint: '現金 -150,000、健康 +6',
         effects: { stats: { cash: -150000, hp: 6 } },
-        next: 'n_chronic_meds',
+        next: 'n_comp_mei_cohousing',
       },
     ],
   },

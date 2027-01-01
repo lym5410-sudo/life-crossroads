@@ -144,7 +144,7 @@ export const CH2_NODES: StoryNode[] = [
           companions: { teacher_chen: 8 },
           addSkills: ['grit'],
         },
-        next: 'n_jr_mock_fail',
+        next: 'n_comp_xu_counsel',
       },
       {
         id: 'c_jr_skip',
@@ -164,7 +164,7 @@ export const CH2_NODES: StoryNode[] = [
         tag: '日常',
         hint: '維持平穩、不惹事也不太累',
         effects: { stats: { skill: 3, rep: 2 } },
-        next: 'n_jr_mock_fail',
+        next: 'n_comp_xu_counsel',
       },
     ],
   },
@@ -187,7 +187,7 @@ export const CH2_NODES: StoryNode[] = [
           stats: { rep: 10, shadow: -8, skill: 6, hp: 5 },
           companions: { teacher_chen: 18 },
         },
-        next: 'n_jr_mock_fail',
+        next: 'n_comp_xu_counsel',
       },
       {
         id: 'c_coun_slam',
@@ -238,7 +238,7 @@ export const CH2_NODES: StoryNode[] = [
           stats: { hp: -2, rep: 4 },
           companions: { su_yuqing: 10, zhou_zixuan: 10 },
         },
-        next: 'n_jr_mock_fail',
+        next: 'n_comp_xu_counsel',
       },
       {
         id: 'c_run_cyber',
@@ -254,7 +254,7 @@ export const CH2_NODES: StoryNode[] = [
         tag: '救贖',
         hint: '習得「高度自律」、暗影 -6',
         effects: { stats: { shadow: -6, rep: 6 }, addSkills: ['self_control'] },
-        next: 'n_jr_mock_fail',
+        next: 'n_comp_xu_counsel',
       },
     ],
   },
@@ -535,7 +535,7 @@ export const CH2_NODES: StoryNode[] = [
         condition: (s) => s.skills.includes('law_sense'),
         lockedReason: '需要具備「法律常識」',
         effects: { stats: { cash: 15000, rep: 8 } },
-        next: 'n_hs_work_injury',
+        next: 'n_comp_wang_apprentice',
       },
       {
         id: 'c_pt_endure',
@@ -543,7 +543,7 @@ export const CH2_NODES: StoryNode[] = [
         tag: '日常',
         hint: '現金 +10,000、學識 +4、習得「鋼鐵抗壓」',
         effects: { stats: { cash: 10000, skill: 4, hp: -4 }, addSkills: ['grit'] },
-        next: 'n_hs_work_injury',
+        next: 'n_comp_wang_apprentice',
       },
       {
         id: 'c_pt_revenge',

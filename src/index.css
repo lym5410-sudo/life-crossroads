@@ -1619,3 +1619,173 @@ body,
     max-height: 68dvh;
   }
 }
+
+
+/* ==================== 5秒人生結局總結動畫 ==================== */
+.ending-anim-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+.ending-anim-stage {
+  width: min(760px, 96vw);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  padding: 28px 28px 22px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ending-anim-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ending-anim-tag {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(15, 23, 42, 0.55);
+  letter-spacing: 0.04em;
+}
+
+.ending-anim-skip {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ending-anim-skip:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ending-anim-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+}
+
+.ending-anim-svg {
+  width: min(380px, 85vw);
+  height: auto;
+  overflow: visible;
+}
+
+.ending-anim-caption {
+  text-align: center;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ending-anim-age {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.ending-anim-meta {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ending-anim-caption h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  margin: 8px 0 6px;
+  line-height: 1.2;
+}
+
+.ending-anim-caption h2 {
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  margin: 4px 0 6px;
+}
+
+.ending-anim-caption p,
+.ending-anim-sub {
+  font-size: 1.08rem;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.ending-anim-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ending-anim-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 60ms linear;
+}
+
+/* SVG & Caption Keyframes */
+@keyframes animFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes animZoomIn {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes animPulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes animSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes animFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes animDrawLine {
+  from { stroke-dasharray: 460; stroke-dashoffset: 460; }
+  to { stroke-dasharray: 460; stroke-dashoffset: 0; }
+}
+@keyframes animSunRise {
+  from { transform: translateY(22px); opacity: 0.35; }
+  to { transform: translateY(0); opacity: 0.9; }
+}
+@keyframes animSiren {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.42; }
+}
+
+.anim-fade-up { animation: animFadeUp 0.55s ease-out both; }
+.anim-zoom-in { animation: animZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pulse-glow { transform-box: fill-box; transform-origin: center; animation: animPulseGlow 1.4s ease-in-out infinite; }
+.anim-spin-slow { transform-box: fill-box; transform-origin: center; animation: animSpinSlow 10s linear infinite; }
+.anim-spin-rev { transform-box: fill-box; transform-origin: center; animation: animSpinSlow 7s linear infinite reverse; }
+.anim-float { animation: animFloat 2.4s ease-in-out infinite; }
+.anim-ecg-line { animation: animDrawLine 1.8s ease-out both; }
+.anim-sun-rise { animation: animSunRise 2.2s ease-out both; }
+.anim-siren-l { animation: animSiren 0.7s ease-in-out infinite; }
+.anim-siren-r { animation: animSiren 0.7s ease-in-out 0.35s infinite; }
