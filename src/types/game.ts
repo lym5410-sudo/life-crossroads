@@ -91,8 +91,27 @@ export interface LogEntry {
   summary: string;
 }
 
+export type Gender = 'male' | 'female';
+export type FamilyStructure = 'two_parent' | 'single_parent' | 'grandparent';
+export type FamilyWealth = 'poor' | 'middle' | 'rich';
+export type ParentingStyle = 'democratic' | 'strict' | 'neglectful';
+
+export interface CharacterSetup {
+  playerName: string;
+  gender: Gender;
+  familyStructure: FamilyStructure;
+  familyWealth: FamilyWealth;
+  parentingStyle: ParentingStyle;
+  mode: GameMode;
+  activePerks: NgPerkId[];
+}
+
 export interface GameState {
   playerName: string;
+  gender: Gender;
+  familyStructure: FamilyStructure;
+  familyWealth: FamilyWealth;
+  parentingStyle: ParentingStyle;
   mode: GameMode;
   currentNodeId: string;
   age: number;

@@ -12,8 +12,24 @@ export const STORY_NODES: StoryNode[] = [
     speaker: '旁白',
     portrait: 'protagonist',
     mood: 'warm',
-    text: (s) =>
-      `清晨的陽光灑進老舊卻溫暖的房間。今年六歲的你（${s.playerName}），即將背上書包踏入小學。客廳桌上放著不同的東西，而你的第一個習慣，將悄悄決定未來看待世界的方式。`,
+    text: (s) => {
+      const famMap = {
+        two_parent: '雙親同住',
+        single_parent: '單親扶持',
+        grandparent: '阿公阿嬤隔代照顧',
+      };
+      const wealthMap = {
+        poor: '精打細算、節儉度日',
+        middle: '平凡安穩',
+        rich: '衣食無虞、資源充沛',
+      };
+      const parentMap = {
+        democratic: '父母／長輩總是願意坐下來聽你說話',
+        strict: '家裡對成績與規矩要求極為嚴格',
+        neglectful: '大人忙於生計，幾乎放任你自己摸索成長',
+      };
+      return `清晨的陽光灑進房間。今年六歲的你（${s.playerName}）出生在一個${famMap[s.familyStructure]}、家境${wealthMap[s.familyWealth]}的家庭，且${parentMap[s.parentingStyle]}。即將背上書包踏入小學的你，第一個習慣將悄悄決定未來看待世界的方式。`;
+    },
     choices: [
       {
         id: 'c_birth_book',

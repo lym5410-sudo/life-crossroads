@@ -1,7 +1,6 @@
 import type {
   ChoiceEffects,
   CompanionId,
-  GameMode,
   GameState,
   MetaSave,
   NgPerkId,
@@ -60,13 +59,25 @@ export function unlockNgPerk(meta: MetaSave, perkId: NgPerkId, cost: number): Me
 }
 
 export function createNewGame(
-  playerName: string,
-  mode: GameMode,
-  activePerks: NgPerkId[],
+  setup: import('../types/game').CharacterSetup,
   startNodeId: string,
 ): GameState {
+  const {
+    playerName,
+    gender,
+    familyStructure,
+    familyWealth,
+    parentingStyle,
+    mode,
+    activePerks,
+  } = setup;
+
   const state: GameState = {
-    playerName: playerName.trim() || '林小路',
+    playerName: playerName.trim() || (gender === 'female' ? '林小晴' : '林小路'),
+    gender,
+    familyStructure,
+    familyWealth,
+    parentingStyle,
     mode,
     currentNodeId: startNodeId,
     age: 6,
@@ -92,8 +103,43 @@ export function createNewGame(
     newlyUnlockedAchievements: [],
   };
 
+  // 家庭結構影響
+  if (familyStructure === 'two_parent') {
+    state.stats.rep = clamp(state.stats.rep + 5, 0, 100);
+    state.stats.cash += 2000;
+  } else if (familyStructure === 'single_parent') {
+    state.stats.hp = clamp(state.stats.hp - 5, 0, 100);
+    state.stats.rep = clamp(state.stats.rep + 3, 0, 100);
+    state.skills.push('grit');
+  } else if (familyStructure === 'grandparent') {
+    state.stats.hp = clamp(state.stats.hp + 6, 0, 100);
+    state.stats.shadow = clamp(state.stats.shadow + 4, 0, 100);
+  }
+
+  // 家庭經濟影響
+  if (familyWealth === 'poor') {
+    state.stats.cash = 200;
+  } else if (familyWealth === 'middle') {
+    state.stats.cash += 4500;
+  } else if (familyWealth === 'rich') {
+    state.stats.cash += 35000;
+    state.stats.skill = clamp(state.stats.skill + 6, 0, 100);
+  }
+
+  // 父母管教類型影響
+  if (parentingStyle === 'democratic') {
+    state.stats.rep = clamp(state.stats.rep + 6, 0, 100);
+    state.companions.lin_qing += 5;
+  } else if (parentingStyle === 'strict') {
+    state.stats.skill = clamp(state.stats.skill + 8, 0, 100);
+    state.stats.shadow = clamp(state.stats.shadow + 8, 0, 100);
+  } else if (parentingStyle === 'neglectful') {
+    state.stats.shadow = clamp(state.stats.shadow + 10, 0, 100);
+    state.stats.rep = clamp(state.stats.rep - 5, 0, 100);
+  }
+
   if (activePerks.includes('perk_iron_will')) {
-    state.skills.push('self_control');
+    if (!state.skills.includes('self_control')) state.skills.push('self_control');
     state.stats.shadow = clamp(state.stats.shadow - 5, 0, 100);
   }
   if (activePerks.includes('perk_warm_aura')) {

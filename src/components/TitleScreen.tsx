@@ -1,11 +1,25 @@
 import React, { useState } from 'react';
 import { BookOpen, Check, Lock, Play, Sparkles, Zap } from 'lucide-react';
-import { NG_PERKS } from '../data/metadata';
-import type { GameMode, MetaSave, NgPerkId } from '../types/game';
+import {
+  FAMILY_STRUCTURE_META,
+  FAMILY_WEALTH_META,
+  NG_PERKS,
+  PARENTING_STYLE_META,
+} from '../data/metadata';
+import type {
+  CharacterSetup,
+  FamilyStructure,
+  FamilyWealth,
+  GameMode,
+  Gender,
+  MetaSave,
+  NgPerkId,
+  ParentingStyle,
+} from '../types/game';
 
 interface Props {
   meta: MetaSave;
-  onStart: (name: string, mode: GameMode, activePerks: NgPerkId[]) => void;
+  onStart: (setup: CharacterSetup) => void;
   onUnlockPerk: (perkId: NgPerkId, cost: number) => void;
   onOpenGallery: () => void;
 }
@@ -17,6 +31,10 @@ export const TitleScreen: React.FC<Props> = ({
   onOpenGallery,
 }) => {
   const [name, setName] = useState('林小路');
+  const [gender, setGender] = useState<Gender>('male');
+  const [familyStructure, setFamilyStructure] = useState<FamilyStructure>('two_parent');
+  const [familyWealth, setFamilyWealth] = useState<FamilyWealth>('middle');
+  const [parentingStyle, setParentingStyle] = useState<ParentingStyle>('democratic');
   const [mode, setMode] = useState<GameMode>('standard');
   const [selectedPerks, setSelectedPerks] = useState<NgPerkId[]>(meta.unlockedPerks);
 
@@ -24,6 +42,12 @@ export const TitleScreen: React.FC<Props> = ({
     setSelectedPerks((prev) =>
       prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id],
     );
+  };
+
+  const handleGenderChange = (nextGender: Gender) => {
+    setGender(nextGender);
+    if (name === '林小路' && nextGender === 'female') setName('林小晴');
+    if (name === '林小晴' && nextGender === 'male') setName('林小路');
   };
 
   return (
@@ -37,8 +61,25 @@ export const TitleScreen: React.FC<Props> = ({
           <div className="title-badge">台灣寫實戲劇化 × 日系視覺小說</div>
           <h1>人生十字路</h1>
           <p className="title-subtitle">
-            從六歲啟程到七十四歲的黃昏。每一次偷懶、頂撞、義氣或自律，都會在未來某個轉角回頭找你。
+            從出生家庭與管教方式開始，歷經校園、叛逆、戀愛婚姻與職場風暴。每個選擇都會改變你的人生與容貌。
           </p>
+
+          <div className="title-portrait-preview">
+            <img
+              src={`./art/portraits/hero_${gender === 'female' ? 'f' : 'm'}_young.jpg`}
+              alt="主角預覽"
+            />
+            <div className="title-preview-meta">
+              <strong>{name || (gender === 'female' ? '林小晴' : '林小路')}</strong>
+              <span>
+                {gender === 'female' ? '女性主角' : '男性主角'}・
+                {FAMILY_STRUCTURE_META[familyStructure].label}・
+                {FAMILY_WEALTH_META[familyWealth].label}・
+                {PARENTING_STYLE_META[parentingStyle].label}
+              </span>
+            </div>
+          </div>
+
           <div className="title-meta-bar">
             <span>已遊玩 {meta.playCount} 輪</span>
             <span>・</span>
@@ -47,16 +88,89 @@ export const TitleScreen: React.FC<Props> = ({
         </div>
 
         <div className="title-panel">
+          <div className="form-row-2">
+            <div className="form-group">
+              <label htmlFor="player-name">主角姓名</label>
+              <input
+                id="player-name"
+                type="text"
+                maxLength={12}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="輸入你的名字..."
+              />
+            </div>
+
+            <div className="form-group">
+              <label>主角性別</label>
+              <div className="seg-row">
+                <button
+                  type="button"
+                  className={`seg-btn ${gender === 'male' ? 'active' : ''}`}
+                  onClick={() => handleGenderChange('male')}
+                >
+                  男生
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${gender === 'female' ? 'active' : ''}`}
+                  onClick={() => handleGenderChange('female')}
+                >
+                  女生
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div className="form-group">
-            <label htmlFor="player-name">主角姓名</label>
-            <input
-              id="player-name"
-              type="text"
-              maxLength={12}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="輸入你的名字..."
-            />
+            <label>出身家庭結構</label>
+            <div className="seg-row">
+              {(Object.keys(FAMILY_STRUCTURE_META) as FamilyStructure[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={`seg-btn ${familyStructure === k ? 'active' : ''}`}
+                  onClick={() => setFamilyStructure(k)}
+                >
+                  {FAMILY_STRUCTURE_META[k].label}
+                </button>
+              ))}
+            </div>
+            <p className="origin-hint">{FAMILY_STRUCTURE_META[familyStructure].desc}</p>
+          </div>
+
+          <div className="form-group">
+            <label>家庭經濟狀況</label>
+            <div className="seg-row">
+              {(Object.keys(FAMILY_WEALTH_META) as FamilyWealth[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={`seg-btn ${familyWealth === k ? 'active' : ''}`}
+                  onClick={() => setFamilyWealth(k)}
+                >
+                  {FAMILY_WEALTH_META[k].label}
+                </button>
+              ))}
+            </div>
+            <p className="origin-hint">{FAMILY_WEALTH_META[familyWealth].desc}</p>
+          </div>
+
+          <div className="form-group">
+            <label>父母／長輩管教類型</label>
+            <div className="seg-row">
+              {(Object.keys(PARENTING_STYLE_META) as ParentingStyle[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={`seg-btn ${parentingStyle === k ? 'active' : ''}`}
+                  onClick={() => setParentingStyle(k)}
+                >
+                  {PARENTING_STYLE_META[k].label}
+                </button>
+              ))}
+            </div>
+            <p className="origin-hint">{PARENTING_STYLE_META[parentingStyle].desc}</p>
           </div>
 
           <div className="form-group">
@@ -70,7 +184,7 @@ export const TitleScreen: React.FC<Props> = ({
                 <div className="mode-title">
                   <Sparkles size={16} /> 標準人生
                 </div>
-                <p>完整體驗童年、校園、8+9與職場的每個細節</p>
+                <p>完整體驗童年、校園、8+9、戀愛婚姻與職場細節</p>
               </button>
               <button
                 type="button"
@@ -87,7 +201,7 @@ export const TitleScreen: React.FC<Props> = ({
 
           <div className="form-group">
             <div className="perk-header">
-              <label>二周目繼承天賦（可用前世記憶點數解鎖）</label>
+              <label>二周目繼承天賦</label>
               <span className="karma-pill">{meta.karmaPoints} pt</span>
             </div>
             <div className="perk-grid">
@@ -138,7 +252,19 @@ export const TitleScreen: React.FC<Props> = ({
             <button
               type="button"
               className="btn-primary"
-              onClick={() => onStart(name, mode, selectedPerks.filter((p) => meta.unlockedPerks.includes(p)))}
+              onClick={() =>
+                onStart({
+                  playerName: name,
+                  gender,
+                  familyStructure,
+                  familyWealth,
+                  parentingStyle,
+                  mode,
+                  activePerks: selectedPerks.filter((p) =>
+                    meta.unlockedPerks.includes(p),
+                  ),
+                })
+              }
             >
               <Play size={18} /> 踏上人生十字路
             </button>

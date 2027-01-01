@@ -1076,3 +1076,118 @@ button {
     align-items: flex-start;
   }
 }
+
+/* ───────── 角色建立預覽與選項列 ───────── */
+.title-portrait-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.title-portrait-preview img {
+  width: 66px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--accent-sky);
+}
+
+.title-preview-meta strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.title-preview-meta span {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+
+.seg-row {
+  display: flex;
+  gap: 6px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.seg-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--accent-sky);
+  color: #e0f2fe;
+}
+
+.origin-hint {
+  margin-top: 5px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ───────── 視覺小說主角立繪卡與 BGM 按鈕 ───────── */
+.vn-character-area {
+  gap: 32px;
+  padding: 12px 24px 0;
+}
+
+.vn-hero-card {
+  position: relative;
+  width: 170px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--accent-sky);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  background: #0f172a;
+  animation: portraitIn 0.35s ease;
+  margin-bottom: 8px;
+}
+
+.vn-hero-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.vn-hero-card-tag {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0b1120;
+  text-align: center;
+}
+
+.bgm-btn {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+@media (max-width: 640px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .vn-hero-card {
+    width: 128px;
+  }
+}

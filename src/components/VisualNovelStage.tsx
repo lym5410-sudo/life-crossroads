@@ -5,12 +5,23 @@ import {
   Clock,
   Home,
   Lock,
+  Music,
   ShieldAlert,
   Sparkles,
   Users,
+  VolumeX,
   X,
 } from 'lucide-react';
-import { COMPANION_META, ITEM_META, SKILL_META, STAT_META } from '../data/metadata';
+import { BGM_LABELS, bgmEngine, resolveBgmTrack } from '../audio/bgmEngine';
+import {
+  COMPANION_META,
+  FAMILY_STRUCTURE_META,
+  FAMILY_WEALTH_META,
+  ITEM_META,
+  PARENTING_STYLE_META,
+  SKILL_META,
+  STAT_META,
+} from '../data/metadata';
 import type {
   CompanionId,
   GameState,
@@ -19,11 +30,13 @@ import type {
   StoryChoice,
   StoryNode,
 } from '../types/game';
-import { CharacterPortrait } from './CharacterPortrait';
+import { CharacterPortrait, getProtagonistPortraitInfo } from './CharacterPortrait';
 
 interface Props {
   state: GameState;
   node: StoryNode;
+  muted: boolean;
+  onToggleMute: () => void;
   onChoose: (choice: StoryChoice) => void;
   onReturnTitle: () => void;
 }
@@ -42,16 +55,23 @@ const BG_MAP: Record<SceneBg, string> = {
 export const VisualNovelStage: React.FC<Props> = ({
   state,
   node,
+  muted,
+  onToggleMute,
   onChoose,
   onReturnTitle,
 }) => {
   const fullText = typeof node.text === 'function' ? node.text(state) : node.text;
   const [displayedLen, setDisplayedLen] = useState(0);
   const [drawer, setDrawer] = useState<'none' | 'profile' | 'history'>('none');
+  const track = resolveBgmTrack(node.mood, state.age, node.bg);
 
   useEffect(() => {
     setDisplayedLen(0);
   }, [node.id]);
+
+  useEffect(() => {
+    bgmEngine.playTrack(track);
+  }, [track]);
 
   useEffect(() => {
     if (displayedLen >= fullText.length) return;
@@ -62,6 +82,12 @@ export const VisualNovelStage: React.FC<Props> = ({
   }, [displayedLen, fullText]);
 
   const isTyping = displayedLen < fullText.length;
+  const heroInfo = getProtagonistPortraitInfo(
+    state.gender,
+    state.age,
+    state.stats.shadow,
+    state.flags,
+  );
 
   const visibleChoices = node.choices.filter(
     (c) => !(c.hideWhenLocked && c.condition && !c.condition(state)),
@@ -105,6 +131,15 @@ export const VisualNovelStage: React.FC<Props> = ({
         <div className="vn-hud-actions">
           <button
             type="button"
+            className="hud-btn bgm-btn"
+            onClick={onToggleMute}
+            title={muted ? '開啟背景音樂' : '靜音背景音樂'}
+          >
+            {muted ? <VolumeX size={15} /> : <Music size={15} />}
+            <span>{muted ? '已靜音' : BGM_LABELS[track]}</span>
+          </button>
+          <button
+            type="button"
             className={`hud-btn ${drawer === 'profile' ? 'active' : ''}`}
             onClick={() => setDrawer((d) => (d === 'profile' ? 'none' : 'profile'))}
           >
@@ -128,9 +163,25 @@ export const VisualNovelStage: React.FC<Props> = ({
         </div>
       </header>
 
-      {/* 角色立繪區 */}
+      {/* 角色立繪區：左側為動態演變的主角日系人像，右側為當前對話對象 */}
       <div className="vn-character-area">
-        <CharacterPortrait portrait={node.portrait} speaker={node.speaker} />
+        <div className="vn-hero-card" style={{ borderColor: heroInfo.borderColor }}>
+          <img
+            src={heroInfo.src}
+            alt={state.playerName}
+            style={heroInfo.filter ? { filter: heroInfo.filter } : undefined}
+          />
+          <div
+            className="vn-hero-card-tag"
+            style={{ backgroundColor: heroInfo.borderColor }}
+          >
+            {state.playerName}・{heroInfo.badge}
+          </div>
+        </div>
+
+        {node.portrait !== 'protagonist' && node.portrait !== 'none' && (
+          <CharacterPortrait portrait={node.portrait} speaker={node.speaker} state={state} />
+        )}
       </div>
 
       {/* 底部視覺小說對話框與選項 */}
@@ -208,6 +259,23 @@ export const VisualNovelStage: React.FC<Props> = ({
 
           {drawer === 'profile' ? (
             <div className="vn-drawer-body">
+              <section className="drawer-section">
+                <h4>出身背景與家庭狀態</h4>
+                <div className="info-chip">
+                  <strong>
+                    {state.gender === 'female' ? '女性' : '男性'}・
+                    {FAMILY_STRUCTURE_META[state.familyStructure].label}・
+                    {FAMILY_WEALTH_META[state.familyWealth].label}
+                  </strong>
+                  <span>
+                    管教方式：{PARENTING_STYLE_META[state.parentingStyle].label}
+                    {state.flags.married ? '・狀態：已婚' : ''}
+                    {state.flags.divorced ? '・狀態：離婚' : ''}
+                    {state.flags.has_child ? '・育有子女' : ''}
+                  </span>
+                </div>
+              </section>
+
               <section className="drawer-section">
                 <h4>
                   <Users size={15} /> 關鍵夥伴好感度

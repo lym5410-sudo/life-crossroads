@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { bgmEngine } from './audio/bgmEngine';
 import { EndingScreen } from './components/EndingScreen';
 import { GalleryModal } from './components/GalleryModal';
 import { TitleScreen } from './components/TitleScreen';
@@ -10,15 +11,17 @@ import {
   stepStory,
   unlockNgPerk,
 } from './engine/gameEngine';
-import type { GameMode, GameState, MetaSave, NgPerkId, StoryChoice } from './types/game';
+import type { CharacterSetup, GameState, MetaSave, NgPerkId, StoryChoice } from './types/game';
 
 export function App() {
   const [meta, setMeta] = useState<MetaSave>(() => loadMetaSave());
   const [gameState, setGameState] = useState<GameState | null>(null);
   const [showGallery, setShowGallery] = useState(false);
+  const [muted, setMuted] = useState(false);
 
-  const handleStart = (name: string, mode: GameMode, activePerks: NgPerkId[]) => {
-    setGameState(createNewGame(name, mode, activePerks, START_NODE_ID));
+  const handleStart = (setup: CharacterSetup) => {
+    bgmEngine.unlockAndPlay('warm');
+    setGameState(createNewGame(setup, START_NODE_ID));
   };
 
   const handleUnlockPerk = (perkId: NgPerkId, cost: number) => {
@@ -29,8 +32,17 @@ export function App() {
   const handleChoose = (choice: StoryChoice) => {
     if (!gameState) return;
     const { nextState, metaUpdated } = stepStory(gameState, choice, STORY_NODES_BY_ID);
+    if (nextState.endingId) {
+      bgmEngine.playTrack('nostalgic');
+    }
     setGameState(nextState);
     if (metaUpdated) setMeta(metaUpdated);
+  };
+
+  const handleToggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    bgmEngine.setMuted(next);
   };
 
   const handleRestart = () => {
@@ -57,6 +69,8 @@ export function App() {
         <VisualNovelStage
           state={gameState}
           node={STORY_NODES_BY_ID[gameState.currentNodeId]}
+          muted={muted}
+          onToggleMute={handleToggleMute}
           onChoose={handleChoose}
           onReturnTitle={handleRestart}
         />

@@ -91,3 +91,49 @@ export const NG_PERKS: NgPerkDef[] = [
     description: '開局學識 +12、健康 +8，更容易解鎖高階專業路線。',
   },
 ];
+
+export const FAMILY_STRUCTURE_META = {
+  two_parent: {
+    label: '雙親家庭',
+    desc: '父母共同分擔家務與照顧，資源與陪伴較穩定（聲望 +5、現金 +2,000）。',
+  },
+  single_parent: {
+    label: '單親家庭',
+    desc: '早熟獨立、抗壓性強，開局習得「鋼鐵抗壓」（體力 -5、聲望 +3）。',
+  },
+  grandparent: {
+    label: '隔代教養',
+    desc: '由阿公阿嬤帶大，充滿人情味但管教較難跟上課業（健康 +6、暗影 +4）。',
+  },
+} as const;
+
+export const FAMILY_WEALTH_META = {
+  poor: {
+    label: '貧窮清寒',
+    desc: '從小精打細算，開局現金 NT$200，較早面對金錢與誘惑壓力。',
+  },
+  middle: {
+    label: '普通小康',
+    desc: '衣食無憂的平凡起點，開局現金 NT$5,000。',
+  },
+  rich: {
+    label: '富有優渥',
+    desc: '資源充足、補習與才藝不缺，開局現金 NT$35,000、學識 +6。',
+  },
+} as const;
+
+export const PARENTING_STYLE_META = {
+  democratic: {
+    label: '民主開明',
+    desc: '願意傾聽你的想法，情緒穩定（聲望 +6、林晴好感 +5）。',
+  },
+  strict: {
+    label: '威權嚴格',
+    desc: '高壓要求成績與規矩（學識 +8，但叛逆暗影 +8）。',
+  },
+  neglectful: {
+    label: '放任不管',
+    desc: '自由度極高但缺乏引導（街頭適應力強、暗影 +10、聲望 -5）。',
+  },
+} as const;
+
