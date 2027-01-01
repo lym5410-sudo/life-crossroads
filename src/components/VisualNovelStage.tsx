@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { BGM_LABELS, bgmEngine, resolveBgmTrack } from '../audio/bgmEngine';
+import { CAREERS, EDU_LABEL } from '../data/careers';
 import {
   COMPANION_META,
   FAMILY_STRUCTURE_META,
@@ -23,6 +24,7 @@ import {
   STAT_META,
 } from '../data/metadata';
 import type {
+  CareerDef,
   CompanionId,
   GameState,
   SceneBg,
@@ -30,6 +32,7 @@ import type {
   StoryChoice,
   StoryNode,
 } from '../types/game';
+import { CareerSelectorPanel } from './CareerSelectorPanel';
 import { CharacterPortrait, getProtagonistPortraitInfo } from './CharacterPortrait';
 
 interface Props {
@@ -38,6 +41,7 @@ interface Props {
   muted: boolean;
   onToggleMute: () => void;
   onChoose: (choice: StoryChoice) => void;
+  onSelectCareer: (career: CareerDef) => void;
   onReturnTitle: () => void;
 }
 
@@ -58,6 +62,7 @@ export const VisualNovelStage: React.FC<Props> = ({
   muted,
   onToggleMute,
   onChoose,
+  onSelectCareer,
   onReturnTitle,
 }) => {
   const fullText = typeof node.text === 'function' ? node.text(state) : node.text;
@@ -202,40 +207,44 @@ export const VisualNovelStage: React.FC<Props> = ({
           )}
         </div>
 
-        <div className="vn-choices-list">
-          {visibleChoices.map((choice) => {
-            const locked = choice.condition ? !choice.condition(state) : false;
-            return (
-              <button
-                key={choice.id}
-                type="button"
-                disabled={locked}
-                className={`vn-choice-btn ${locked ? 'locked' : ''}`}
-                onClick={() => {
-                  if (isTyping) {
-                    setDisplayedLen(fullText.length);
-                    return;
-                  }
-                  onChoose(choice);
-                }}
-              >
-                <div className="vn-choice-main">
-                  <span className="vn-choice-label">{choice.label}</span>
-                </div>
-                <div className="vn-choice-sub">
-                  {locked ? (
-                    <span className="locked-reason">
-                      <Lock size={13} /> {choice.lockedReason || '條件未達成'}
-                    </span>
-                  ) : (
-                    choice.hint && <span className="choice-hint">{choice.hint}</span>
-                  )}
-                  {!locked && <ChevronRight size={16} className="choice-arrow" />}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        {node.id === 'n_choose_career' || node.id === 'n_midlife_job_change' ? (
+          <CareerSelectorPanel state={state} onSelectCareer={onSelectCareer} />
+        ) : (
+          <div className="vn-choices-list">
+            {visibleChoices.map((choice) => {
+              const locked = choice.condition ? !choice.condition(state) : false;
+              return (
+                <button
+                  key={choice.id}
+                  type="button"
+                  disabled={locked}
+                  className={`vn-choice-btn ${locked ? 'locked' : ''}`}
+                  onClick={() => {
+                    if (isTyping) {
+                      setDisplayedLen(fullText.length);
+                      return;
+                    }
+                    onChoose(choice);
+                  }}
+                >
+                  <div className="vn-choice-main">
+                    <span className="vn-choice-label">{choice.label}</span>
+                  </div>
+                  <div className="vn-choice-sub">
+                    {locked ? (
+                      <span className="locked-reason">
+                        <Lock size={13} /> {choice.lockedReason || '條件未達成'}
+                      </span>
+                    ) : (
+                      choice.hint && <span className="choice-hint">{choice.hint}</span>
+                    )}
+                    {!locked && <ChevronRight size={16} className="choice-arrow" />}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </main>
 
       {/* 側邊抽屜：角色檔案 / 人生履歷 */}
@@ -255,7 +264,7 @@ export const VisualNovelStage: React.FC<Props> = ({
           {drawer === 'profile' ? (
             <div className="vn-drawer-body">
               <section className="drawer-section">
-                <h4>出身背景與家庭狀態</h4>
+                <h4>出身背景・學歷與職業</h4>
                 <div className="info-chip">
                   <strong>
                     {state.gender === 'female' ? '女性' : '男性'}・
@@ -264,8 +273,13 @@ export const VisualNovelStage: React.FC<Props> = ({
                   </strong>
                   <span>
                     管教方式：{PARENTING_STYLE_META[state.parentingStyle].label}
-                    {state.flags.married ? '・狀態：已婚' : ''}
-                    {state.flags.divorced ? '・狀態：離婚' : ''}
+                    {'・'}學歷：{EDU_LABEL[state.higherEd]}
+                    {state.careerId
+                      ? `・職業：${CAREERS.find((c) => c.id === state.careerId)?.name ?? ''}`
+                      : ''}
+                    {state.flags.entered_politics ? '・從政中' : ''}
+                    {state.flags.married ? '・已婚' : ''}
+                    {state.flags.divorced ? '・離婚' : ''}
                     {state.flags.has_child ? '・育有子女' : ''}
                   </span>
                 </div>

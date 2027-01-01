@@ -1259,3 +1259,138 @@ button {
     font-size: 1.02rem;
   }
 }
+
+/* ───────── 54 種職業選擇面板與圖鑑頁籤 ───────── */
+.career-panel {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 56vh;
+}
+
+.career-panel-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.domain-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.domain-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.domain-tab.active {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: var(--accent-sky);
+  color: #e0f2fe;
+}
+
+.domain-tab small {
+  opacity: 0.75;
+  font-size: 0.76rem;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.career-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.career-card.available:hover {
+  border-color: var(--accent-sky);
+  background: rgba(30, 58, 138, 0.55);
+  transform: translateY(-2px);
+}
+
+.career-card.locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.career-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.career-card-top strong {
+  font-size: 0.98rem;
+}
+
+.career-salary {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  white-space: nowrap;
+}
+
+.career-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.76rem;
+  color: #fda4af;
+}
+
+.career-card p {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.career-match {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.gallery-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 0;
+  flex-wrap: wrap;
+}
+
+.gallery-careers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

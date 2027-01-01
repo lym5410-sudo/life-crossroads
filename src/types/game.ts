@@ -61,6 +61,8 @@ export interface ChoiceEffects {
   addItems?: ItemId[];
   removeItems?: ItemId[];
   setFlags?: Record<string, boolean | string | number>;
+  setEducationTrack?: EducationTrack;
+  setHigherEd?: HigherEdLevel;
 }
 
 export interface StoryChoice {
@@ -111,6 +113,50 @@ export interface CharacterSetup {
   activePerks: NgPerkId[];
 }
 
+export type EducationTrack =
+  | 'none'
+  | 'star_hs'
+  | 'normal_hs'
+  | 'voc_it'
+  | 'voc_biz'
+  | 'voc_culinary'
+  | 'voc_design'
+  | 'voc_mech'
+  | 'voc_nurse'
+  | 'five_year'
+  | 'dropout';
+
+export type HigherEdLevel =
+  | 'none'
+  | 'hs_voc'
+  | 'college'
+  | 'top_univ'
+  | 'grad_school';
+
+export type CareerDomain =
+  | 'tech'
+  | 'medical'
+  | 'law_pol'
+  | 'biz'
+  | 'creative'
+  | 'trades'
+  | 'public'
+  | 'shadow';
+
+export interface CareerDef {
+  id: string;
+  name: string;
+  domain: CareerDomain;
+  salary: number;
+  minEdu: HigherEdLevel;
+  minSkill?: number;
+  minRep?: number;
+  minShadow?: number;
+  forbidCriminalRecord?: boolean;
+  preferredTracks?: EducationTrack[];
+  desc: string;
+}
+
 export interface GameState {
   playerName: string;
   gender: Gender;
@@ -120,6 +166,9 @@ export interface GameState {
   mode: GameMode;
   currentNodeId: string;
   age: number;
+  educationTrack: EducationTrack;
+  higherEd: HigherEdLevel;
+  careerId: string | null;
   stats: StatValues;
   companions: Record<CompanionId, number>;
   skills: SkillId[];
@@ -162,4 +211,5 @@ export interface MetaSave {
   unlockedEndings: string[];
   unlockedAchievements: string[];
   unlockedPerks: NgPerkId[];
+  unlockedCareers: string[];
 }

@@ -131,6 +131,36 @@ export const ENDINGS: EndingDef[] = [
     epilogue:
       '簽下離婚協議書那天外頭下著小雨，但幾年後你搬進採光良好的小公寓，學會一個人煮咖啡、旅行與對自己溫柔。',
   },
+  {
+    id: 'end_clean_statesman',
+    title: '清廉政治家・世代典範',
+    subtitle: '不收黑金、不搞關說，用政策真正改變社會',
+    category: '正道',
+    karmaReward: 50,
+    description: '你從基層或專業界踏入政壇，頂住派系與財團壓力推動透明改革，成為少數被選民記住一輩子的清流。',
+    epilogue:
+      '卸任那天沒有華麗排場，只有巷口賣麵的阿伯特地端出一碗加蛋陽春麵：「謝謝你當年把我們這條路修好。」',
+  },
+  {
+    id: 'end_corrupt_tycoon',
+    title: '政商巨鱷・權力遊戲',
+    subtitle: '把公權力當成提款機，卻永遠活在檢調敲門的恐懼裡',
+    category: '暗影',
+    karmaReward: 35,
+    description: '你靠著地方勢力與政商勾結累積驚人財富與權勢，表面風光卻已徹底背離初衷。',
+    epilogue:
+      '豪宅酒櫃擺滿了名酒，但每逢選舉或政黨輪替，你就得連夜找律師商量對策。權力給了你一切，也奪走了安穩入睡的夜晚。',
+  },
+  {
+    id: 'end_impeached_politician',
+    title: '貪腐入獄・身敗名裂',
+    subtitle: '伸手拿回扣的那一刻，代價早已寫在檢調的卷宗裡',
+    category: '暗影',
+    karmaReward: 30,
+    description: '工程回扣與政治獻金洗錢案被廉政署收網起訴，從議會殿堂直接走進看守所。',
+    epilogue:
+      '新聞台二十四小時循環播放你戴著手銬上囚車的畫面。昔日稱兄道弟的樁腳與老闆全數切割，只剩鐵窗裡的漫長刑期。',
+  },
 ];
 
 export const ACHIEVEMENTS: AchievementDef[] = [

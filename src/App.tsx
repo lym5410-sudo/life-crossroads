@@ -8,10 +8,11 @@ import { START_NODE_ID, STORY_NODES_BY_ID } from './data/story';
 import {
   createNewGame,
   loadMetaSave,
+  selectCareer,
   stepStory,
   unlockNgPerk,
 } from './engine/gameEngine';
-import type { CharacterSetup, GameState, MetaSave, NgPerkId, StoryChoice } from './types/game';
+import type { CareerDef, CharacterSetup, GameState, MetaSave, NgPerkId, StoryChoice } from './types/game';
 
 export function App() {
   const [meta, setMeta] = useState<MetaSave>(() => loadMetaSave());
@@ -37,6 +38,22 @@ export function App() {
     }
     setGameState(nextState);
     if (metaUpdated) setMeta(metaUpdated);
+  };
+
+  const handleSelectCareer = (career: CareerDef) => {
+    if (!gameState) return;
+    const nextNodeId =
+      gameState.currentNodeId === 'n_midlife_job_change'
+        ? 'n_parent_illness'
+        : 'n_first_job';
+    const { nextState, metaUpdated } = selectCareer(
+      gameState,
+      career,
+      nextNodeId,
+      STORY_NODES_BY_ID,
+    );
+    setGameState(nextState);
+    setMeta(metaUpdated);
   };
 
   const handleToggleMute = () => {
@@ -72,6 +89,7 @@ export function App() {
           muted={muted}
           onToggleMute={handleToggleMute}
           onChoose={handleChoose}
+          onSelectCareer={handleSelectCareer}
           onReturnTitle={handleRestart}
         />
       )}

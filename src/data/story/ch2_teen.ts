@@ -349,54 +349,127 @@ export const CH2_NODES: StoryNode[] = [
   {
     id: 'n_high_fork',
     age: 16,
-    stageLabel: '升學抉擇・16歲',
+    stageLabel: '第一階段升學分流・16歲',
     bg: 'classroom',
     speaker: '陳老師',
     portrait: 'teacher_chen',
     mood: 'calm',
     text: (s) =>
-      `會考放榜了。看著手中的成績單${
-        s.stats.skill >= 36 ? '（表現相當亮眼）' : '（有些吃力）'
-      }，這是你人生第一個正式分流點。你決定接下來往哪裡走？`,
+      `國中會考放榜了！看著手中的成績單${
+        s.stats.skill >= 40
+          ? '（名列前茅，明星高中與頂尖職校都在射程內）'
+          : s.stats.skill >= 30
+            ? '（成績中上，普通高中與高職熱門科系任你挑）'
+            : '（分數有些吃力，得好好選一條適合自己的實務道路）'
+      }，這是你人生最關鍵的第一道分水嶺。選對跑道，將直接決定未來能敲開哪些職業的大門！`,
     choices: [
       {
+        id: 'c_high_star',
+        label: '考取第一志願「明星高中」，在頂尖學霸圈衝刺醫牙電資與法政名校',
+        hint: '需學識 ≥ 42｜學識 +14、聲望 +8、開啟頂大優勢',
+        condition: (s) => s.stats.skill >= 42,
+        lockedReason: '會考成績不足（需學識 ≥ 42）',
+        effects: {
+          stats: { skill: 14, rep: 8, cash: -3000, hp: -4 },
+          setEducationTrack: 'star_hs',
+          setHigherEd: 'hs_voc',
+        },
+        next: 'n_high_club',
+      },
+      {
         id: 'c_high_academic',
-        label: '就讀普通高中，全力衝刺學測與社團競賽',
-        tag: '正道',
-        hint: '需學識 ≥ 30｜學識 +12、聲望 +6',
-        condition: (s) => s.stats.skill >= 30,
-        lockedReason: '學識不足 30',
-        effects: { stats: { skill: 12, rep: 6, cash: -2000 } },
+        label: '就讀「普通高中」，兼顧學測升學與社團專題',
+        hint: '需學識 ≥ 28｜學識 +10、聲望 +6',
+        condition: (s) => s.stats.skill >= 28,
+        lockedReason: '需學識 ≥ 28',
+        effects: {
+          stats: { skill: 10, rep: 6, cash: -2000 },
+          setEducationTrack: 'normal_hs',
+          setHigherEd: 'hs_voc',
+        },
         next: 'n_high_club',
       },
       {
         id: 'c_high_vocational',
-        label: '選擇高職資訊／建築／設計科，學一技之長兼半工半讀',
-        tag: '日常',
-        hint: '現金 +8,000、學識 +8、習得「技術專長」',
-        effects: { stats: { cash: 8000, skill: 8, hp: -4, rep: 4 }, addSkills: ['coding'] },
-        next: 'n_high_parttime',
+        label: '選擇「高職體系」，進入六大實作科別習得專業證照與一技之長',
+        hint: '下一步挑選高職六大科別（資訊／商管／餐飲／設計／機械／護理）',
+        effects: {
+          stats: { cash: 6000, skill: 6, rep: 4 },
+          setHigherEd: 'hs_voc',
+        },
+        next: 'n_vocational_major',
       },
       {
-        id: 'c_high_night',
-        label: '讀夜間部並白天去車行／工地打工，提早經濟獨立',
-        tag: '日常',
-        hint: '現金 +18,000、體力 -8、習得「鋼鐵抗壓」',
-        effects: { stats: { cash: 18000, hp: -8, rep: 4 }, addSkills: ['grit'] },
+        id: 'c_high_fiveyear',
+        label: '報考「五專護理／醫事專科」，提早銜接醫療臨床與證照考試',
+        hint: '學識 +8、體力 -4、專攻醫療護理軌道',
+        effects: {
+          stats: { skill: 8, hp: -4, rep: 6 },
+          setEducationTrack: 'voc_nurse',
+          setHigherEd: 'college',
+        },
         next: 'n_high_parttime',
       },
       {
         id: 'c_high_dropout',
-        label: '乾脆休學去跟阿豪哥混，花錢改裝一台帥氣白牌車',
-        tag: '叛逆',
+        label: '不念書了！直接休學去跟阿豪哥混，買台改裝白牌車闖蕩街頭',
         hint: '暗影 +14、獲得「改裝白牌車」、進入街頭飆車線',
         effects: {
           stats: { shadow: 14, cash: -4000, rep: -8 },
           companions: { brother_hao: 15 },
           addItems: ['mod_scooter'],
           setFlags: { was_delinquent: true },
+          setEducationTrack: 'dropout',
+          setHigherEd: 'none',
         },
         next: 'n_teen_racing',
+      },
+    ],
+  },
+  {
+    id: 'n_vocational_major',
+    age: 16,
+    stageLabel: '高職科別選擇・16歲',
+    bg: 'classroom',
+    speaker: '教務主任',
+    portrait: 'teacher_chen',
+    mood: 'hopeful',
+    text: '高職六大科別各有千秋，選定的專業科別將影響你考取丙乙級技術士證照與未來優先解鎖的產業領域。你想報讀哪一科？',
+    choices: [
+      {
+        id: 'c_voc_it',
+        label: '電機與資訊科（程式開發、網路架設、半導體設備基礎）',
+        hint: '學識 +8、習得「技術專長」',
+        effects: { stats: { skill: 8 }, addSkills: ['coding'], setEducationTrack: 'voc_it' },
+        next: 'n_high_parttime',
+      },
+      {
+        id: 'c_voc_biz',
+        label: '商業與會計科（財務報表、電商行銷、門市經營）',
+        hint: '現金 +6,000、學識 +6、習得「清晰口才」',
+        effects: { stats: { cash: 6000, skill: 6 }, addSkills: ['eloquence'], setEducationTrack: 'voc_biz' },
+        next: 'n_high_parttime',
+      },
+      {
+        id: 'c_voc_culinary',
+        label: '餐飲與烘焙觀光科（中西餐丙級、烘焙與餐廳管理）',
+        hint: '健康 +4、學識 +5、現金 +4,000',
+        effects: { stats: { hp: 4, skill: 5, cash: 4000 }, setEducationTrack: 'voc_culinary' },
+        next: 'n_high_parttime',
+      },
+      {
+        id: 'c_voc_design',
+        label: '廣告與多媒體設計科（平面排版、遊戲美術與影像剪輯）',
+        hint: '學識 +6、蘇語晴好感 +8',
+        effects: { stats: { skill: 6 }, companions: { su_yuqing: 8 }, setEducationTrack: 'voc_design' },
+        next: 'n_high_parttime',
+      },
+      {
+        id: 'c_voc_mech',
+        label: '機械與汽車修護科（水電、電動車維修、室內裝修工程）',
+        hint: '健康 +6、現金 +8,000、習得「鋼鐵抗壓」',
+        effects: { stats: { hp: 6, cash: 8000 }, addSkills: ['grit'], setEducationTrack: 'voc_mech' },
+        next: 'n_high_parttime',
       },
     ],
   },
@@ -689,44 +762,104 @@ export const CH2_NODES: StoryNode[] = [
   {
     id: 'n_high_grad',
     age: 18,
-    stageLabel: '十八歲的成年禮・18歲',
+    stageLabel: '第二階段升學分流・18歲',
     bg: 'classroom',
     speaker: '旁白',
     portrait: 'protagonist',
     mood: 'hopeful',
     text: (s) =>
-      `十八歲成年了。無論過去這幾年走得多跌跌撞撞，站在高中職畢業的路口，${
+      `十八歲成年了，學測與統測成績揭曉！這一次的決定將直接決定你的最終學歷高度與未來能應徵的 50+ 種職業範圍。${
         s.gender === 'male'
-          ? '兵役體檢單與升學／就業志願表同時擺在桌上。'
-          : '大學志願表與職場徵才博覽會的傳單同時擺在桌上。'
+          ? '兵役體檢單與大學志願表同時擺在桌上。'
+          : '大學志願表與職場徵才博覽會傳單同時擺在桌上。'
       }`,
     choices: [
       {
+        id: 'c_hg_top_univ',
+        label: '錄取「頂尖國立大學」（醫學／法律／電資／頂尖商管）',
+        hint: '需學識 ≥ 52｜解鎖醫師、檢察官、律師、IC設計等頂尖高薪職業',
+        condition: (s) => s.stats.skill >= 52,
+        lockedReason: '學識不足 52（無法達頂大錄取門檻）',
+        effects: {
+          stats: { skill: 10, rep: 8, cash: -20000 },
+          setHigherEd: 'top_univ',
+        },
+        next: 'n_grad_school_fork',
+      },
+      {
         id: 'c_hg_college',
-        label: '考取大學／科技大學，繼續深造專業並體驗獨立生活',
-        tag: '正道',
-        hint: '需學識 ≥ 34｜進入大學租屋與社團線',
+        label: '考取「一般綜合大學／國立科技大學」，穩紮穩打學專業',
+        hint: '需學識 ≥ 34｜解鎖工程師、護理師、公務員、PM等主流專業',
         condition: (s) => s.stats.skill >= 34,
         lockedReason: '學識不足 34',
-        effects: { stats: { skill: 8, cash: -15000 } },
+        effects: {
+          stats: { skill: 8, cash: -15000 },
+          setHigherEd: 'college',
+        },
         next: 'n_college_club',
       },
       {
+        id: 'c_hg_police',
+        label: '報考「警大／警專或國防軍校」，公費就讀且畢業即捧鐵飯碗',
+        hint: '需聲望 ≥ 30 且無前科｜健康 +10、聲望 +8、習得「法律常識」',
+        condition: (s) => s.stats.rep >= 30 && !s.items.includes('criminal_record'),
+        lockedReason: '需聲望 ≥ 30 且無前科',
+        effects: {
+          stats: { hp: 10, rep: 8, cash: 25000 },
+          addSkills: ['law_sense', 'grit'],
+          setHigherEd: 'college',
+        },
+        next: 'n_youth_military',
+      },
+      {
         id: 'c_hg_work',
-        label: '直接進入社會工作／學徒，先賺錢累積實戰經驗',
-        tag: '日常',
-        hint: '現金 +35,000、進入租屋與初入職場線',
-        effects: { stats: { cash: 35000, hp: -4 } },
+        label: '不繼續升學，直接進入社會工作／當技職學徒賺錢累積經驗',
+        hint: '現金 +35,000、直接進入職涯選擇（以高職／高中學歷起跳）',
+        effects: {
+          stats: { cash: 35000, hp: -4 },
+          setHigherEd: 'hs_voc',
+        },
         next: 'n_youth_rent',
       },
       {
         id: 'c_hg_military',
-        label:
-          '【男生兵役／女生志願】先去當兵或報考專業士官班磨練心志、存第一筆錢',
-        tag: '日常',
+        label: '先去服兵役／報考志願役磨練心志、存第一桶金',
         hint: '健康 +12、現金 +45,000、習得「鋼鐵抗壓」',
-        effects: { stats: { hp: 12, cash: 45000, rep: 6 }, addSkills: ['grit'] },
+        effects: {
+          stats: { hp: 12, cash: 45000, rep: 6 },
+          addSkills: ['grit'],
+          setHigherEd: 'hs_voc',
+        },
         next: 'n_youth_military',
+      },
+    ],
+  },
+  {
+    id: 'n_grad_school_fork',
+    age: 22,
+    stageLabel: '碩博深造抉擇・22歲',
+    bg: 'office',
+    speaker: '指導教授',
+    portrait: 'teacher_chen',
+    mood: 'calm',
+    text: '頂尖大學畢業前夕，指導教授詢問你是否要繼續攻讀碩士／博士學位？多花兩到四年進修，將解鎖 AI 架構師、投行精算師、生技研發與公立教師等最高門檻職位。',
+    choices: [
+      {
+        id: 'c_gs_yes',
+        label: '繼續攻讀「碩博士研究所」，衝刺最高學歷與研發門檻',
+        hint: '學識 +14、體力 -8、現金 -30,000｜學歷晉升為「碩博士」',
+        effects: {
+          stats: { skill: 14, hp: -8, cash: -30000 },
+          setHigherEd: 'grad_school',
+        },
+        next: 'n_college_club',
+      },
+      {
+        id: 'c_gs_no',
+        label: '大學畢業直接投入職場卡位，早兩年累積年資與實戰經驗',
+        hint: '保留頂大學歷、現金 +40,000',
+        effects: { stats: { cash: 40000 } },
+        next: 'n_college_club',
       },
     ],
   },

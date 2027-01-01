@@ -25,6 +25,7 @@ export function loadMetaSave(): MetaSave {
         unlockedEndings: parsed.unlockedEndings ?? [],
         unlockedAchievements: parsed.unlockedAchievements ?? [],
         unlockedPerks: parsed.unlockedPerks ?? [],
+        unlockedCareers: parsed.unlockedCareers ?? [],
       };
     }
   } catch {
@@ -36,6 +37,7 @@ export function loadMetaSave(): MetaSave {
     unlockedEndings: [],
     unlockedAchievements: [],
     unlockedPerks: [],
+    unlockedCareers: [],
   };
 }
 
@@ -81,6 +83,9 @@ export function createNewGame(
     mode,
     currentNodeId: startNodeId,
     age: 6,
+    educationTrack: 'none',
+    higherEd: 'none',
+    careerId: null,
     stats: {
       skill: 20,
       hp: 85,
@@ -214,6 +219,8 @@ function applyEffects(state: GameState, effects?: ChoiceEffects): GameState {
     skills: nextSkills,
     items: nextItems,
     flags: nextFlags,
+    educationTrack: effects.setEducationTrack ?? state.educationTrack,
+    higherEd: effects.setHigherEd ?? state.higherEd,
   };
 }
 
@@ -221,8 +228,19 @@ export function resolveEndingId(state: GameState): string {
   const { stats, items, flags, companions } = state;
 
   // 1. 提早或最終觸發的法律／健康悲劇結局
+  if (flags.impeached_prison) return 'end_impeached_politician';
   if (flags.early_prison_end) return 'end_prison_life';
   if (flags.early_drug_end || stats.hp <= 0) return 'end_health_collapse';
+
+  // 1.5 政壇光明與腐敗結局
+  if (flags.entered_politics) {
+    if (flags.corrupt_politician || stats.shadow >= 55) {
+      return 'end_corrupt_tycoon';
+    }
+    if (stats.rep >= 65) {
+      return 'end_clean_statesman';
+    }
+  }
 
   // 2. 浪子回頭（曾有前科或深陷暗影，但最終走回正途並重拾生活）
   if (
@@ -268,6 +286,47 @@ export function resolveEndingId(state: GameState): string {
 
   // 7. 漂泊孤獨／勉強度日
   return 'end_lonely_drift';
+}
+
+export function selectCareer(
+  state: GameState,
+  career: import('../types/game').CareerDef,
+  nextNodeId: string,
+  nodesById: Record<string, StoryNode>,
+): { nextState: GameState; metaUpdated: MetaSave } {
+  const prevMeta = loadMetaSave();
+  const mergedCareers = Array.from(new Set([...prevMeta.unlockedCareers, career.id]));
+  const newMeta: MetaSave = {
+    ...prevMeta,
+    unlockedCareers: mergedCareers,
+  };
+  saveMetaSave(newMeta);
+
+  const currentNode = nodesById[state.currentNodeId];
+  const nextNode = nodesById[nextNodeId];
+
+  const nextState: GameState = {
+    ...state,
+    careerId: career.id,
+    currentNodeId: nextNodeId,
+    age: nextNode ? nextNode.age : state.age,
+    stats: {
+      ...state.stats,
+      cash: state.stats.cash + career.salary,
+    },
+    history: [
+      ...state.history,
+      {
+        nodeId: currentNode?.id ?? 'n_choose_career',
+        age: currentNode?.age ?? state.age,
+        stageLabel: currentNode?.stageLabel ?? '職涯選擇',
+        choiceLabel: `就職：${career.name}`,
+        summary: `月薪參考 NT$${career.salary.toLocaleString()}`,
+      },
+    ],
+  };
+
+  return { nextState, metaUpdated: newMeta };
 }
 
 export function stepStory(
@@ -340,6 +399,7 @@ export function stepStory(
       unlockedEndings: mergedEndings,
       unlockedAchievements: mergedAchievements,
       unlockedPerks: prevMeta.unlockedPerks,
+      unlockedCareers: prevMeta.unlockedCareers,
     };
     saveMetaSave(newMeta);
 
