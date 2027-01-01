@@ -89,7 +89,8 @@ export function createNewGame(
       cash: 500,
     },
     companions: {
-      lin_qing: 20,
+      su_yuqing: 15,
+      zhou_zixuan: 15,
       teacher_chen: 10,
       brother_hao: 0,
       senpai_wu: 0,
@@ -129,7 +130,8 @@ export function createNewGame(
   // 父母管教類型影響
   if (parentingStyle === 'democratic') {
     state.stats.rep = clamp(state.stats.rep + 6, 0, 100);
-    state.companions.lin_qing += 5;
+    state.companions.su_yuqing += 5;
+    state.companions.zhou_zixuan += 5;
   } else if (parentingStyle === 'strict') {
     state.stats.skill = clamp(state.stats.skill + 8, 0, 100);
     state.stats.shadow = clamp(state.stats.shadow + 8, 0, 100);
@@ -144,7 +146,8 @@ export function createNewGame(
   }
   if (activePerks.includes('perk_warm_aura')) {
     state.stats.rep = clamp(state.stats.rep + 10, 0, 100);
-    state.companions.lin_qing += 15;
+    state.companions.su_yuqing += 15;
+    state.companions.zhou_zixuan += 15;
     state.companions.teacher_chen += 15;
   }
   if (activePerks.includes('perk_family_fund')) {
@@ -240,7 +243,9 @@ export function resolveEndingId(state: GameState): string {
 
   // 4. 頂尖專業／創業成功路線
   if (stats.skill >= 75 && stats.cash >= 2500000 && stats.rep >= 60) {
-    return companions.lin_qing >= 60 ? 'end_golden_partner' : 'end_industry_leader';
+    return (companions.su_yuqing >= 60 || companions.zhou_zixuan >= 60) && !flags.divorced
+      ? 'end_golden_partner'
+      : 'end_industry_leader';
   }
 
   // 5. 教育與公益引路人（高聲望 + 老師高好感）

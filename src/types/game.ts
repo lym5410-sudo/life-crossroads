@@ -1,6 +1,11 @@
 export type StatKey = 'skill' | 'hp' | 'rep' | 'shadow' | 'cash';
 
-export type CompanionId = 'lin_qing' | 'teacher_chen' | 'brother_hao' | 'senpai_wu';
+export type CompanionId =
+  | 'su_yuqing'
+  | 'zhou_zixuan'
+  | 'teacher_chen'
+  | 'brother_hao'
+  | 'senpai_wu';
 
 export type SkillId =
   | 'eloquence'

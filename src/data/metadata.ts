@@ -15,10 +15,16 @@ export const COMPANION_META: Record<
   CompanionId,
   { name: string; role: string; desc: string; accent: string }
 > = {
-  lin_qing: {
-    name: '林晴',
-    role: '青梅竹馬・班長',
-    desc: '總是在圖書館與補習班之間奔波，對你有著恨鐵不成鋼的關心。',
+  su_yuqing: {
+    name: '蘇語晴',
+    role: '文藝社團夥伴・自由設計師',
+    desc: '溫柔卻很有主見的女生，總是在關鍵時刻用文字或設計陪你走過低潮。',
+    accent: '#ec4899',
+  },
+  zhou_zixuan: {
+    name: '周子軒',
+    role: '熱血同學・建築工程師',
+    desc: '陽光爽朗、重情重義的男生，無論在球場或工地都能扛起一片天。',
     accent: '#3b82f6',
   },
   teacher_chen: {
@@ -76,7 +82,7 @@ export const NG_PERKS: NgPerkDef[] = [
     id: 'perk_warm_aura',
     title: '前世善緣：溫暖氣場',
     cost: 25,
-    description: '開局聲望 +10，林晴與陳老師初始好感度 +15。',
+    description: '開局聲望 +10，夥伴初始好感度 +15。',
   },
   {
     id: 'perk_family_fund',
@@ -125,7 +131,7 @@ export const FAMILY_WEALTH_META = {
 export const PARENTING_STYLE_META = {
   democratic: {
     label: '民主開明',
-    desc: '願意傾聽你的想法，情緒穩定（聲望 +6、林晴好感 +5）。',
+    desc: '願意傾聽你的想法，情緒穩定（聲望 +6、夥伴初始好感 +5）。',
   },
   strict: {
     label: '威權嚴格',

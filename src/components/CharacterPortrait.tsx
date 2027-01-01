@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import type { GameState, Gender, PortraitId } from '../types/game';
 
 interface Props {
@@ -62,14 +62,21 @@ const NPC_THEMES: Record<
   Exclude<PortraitId, 'none' | 'protagonist'>,
   { primary: string; secondary: string; badge: string }
 > = {
-  lin_qing: { primary: '#60a5fa', secondary: '#2563eb', badge: '青梅竹馬' },
-  teacher_chen: { primary: '#2dd4bf', secondary: '#0f766e', badge: '師長' },
-  brother_hao: { primary: '#f87171', secondary: '#b91c1c', badge: '街頭大哥' },
-  senpai_wu: { primary: '#a78bfa', secondary: '#6d28d9', badge: '職場前輩' },
+  su_yuqing: { primary: '#f472b6', secondary: '#db2777', badge: '蘇語晴' },
+  zhou_zixuan: { primary: '#60a5fa', secondary: '#2563eb', badge: '周子軒' },
+  teacher_chen: { primary: '#2dd4bf', secondary: '#0f766e', badge: '陳老師' },
+  brother_hao: { primary: '#f87171', secondary: '#b91c1c', badge: '阿豪哥' },
+  senpai_wu: { primary: '#a78bfa', secondary: '#6d28d9', badge: '吳前輩' },
   police: { primary: '#94a3b8', secondary: '#334155', badge: '執法司法' },
 };
 
 export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [portrait]);
+
   if (portrait === 'none') return null;
 
   if (portrait === 'protagonist' && state) {
@@ -93,8 +100,24 @@ export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state })
     );
   }
 
-  const npcKey = portrait === 'protagonist' ? 'lin_qing' : portrait;
+  const npcKey = portrait === 'protagonist' ? 'su_yuqing' : portrait;
   const theme = NPC_THEMES[npcKey];
+  const npcImgSrc = `./art/portraits/npc_${npcKey}.jpg`;
+
+  if (!imgFailed) {
+    return (
+      <div className="vn-hero-card" style={{ borderColor: theme.primary }}>
+        <img
+          src={npcImgSrc}
+          alt={speaker}
+          onError={() => setImgFailed(true)}
+        />
+        <div className="vn-hero-card-tag" style={{ backgroundColor: theme.primary }}>
+          {theme.badge}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="vn-portrait" aria-label={speaker}>
@@ -120,17 +143,12 @@ export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state })
           <path d="M90 190 L110 232 L130 190 Z" fill="#f8fafc" opacity="0.85" />
         ) : null}
         <circle cx="110" cy="112" r="46" fill={`url(#grad-${npcKey})`} />
-        {npcKey === 'lin_qing' && (
-          <>
-            <path
-              d="M62 110 C62 62, 158 62, 158 110 C158 145, 168 176, 152 188 L142 152 C142 125, 78 125, 78 152 L68 188 C52 176, 62 145, 62 110 Z"
-              fill={theme.secondary}
-              opacity="0.95"
-            />
-            <rect x="82" y="106" width="22" height="14" rx="4" fill="none" stroke="#e0f2fe" strokeWidth="2.5" />
-            <rect x="116" y="106" width="22" height="14" rx="4" fill="none" stroke="#e0f2fe" strokeWidth="2.5" />
-            <line x1="104" y1="113" x2="116" y2="113" stroke="#e0f2fe" strokeWidth="2" />
-          </>
+        {npcKey === 'su_yuqing' && (
+          <path
+            d="M60 112 C60 60, 160 60, 160 112 C160 152, 170 186, 152 198 L142 154 C142 125, 78 125, 78 154 L68 198 C50 186, 60 152, 60 112 Z"
+            fill={theme.secondary}
+            opacity="0.95"
+          />
         )}
         {npcKey === 'brother_hao' && (
           <>

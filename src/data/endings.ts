@@ -4,12 +4,12 @@ export const ENDINGS: EndingDef[] = [
   {
     id: 'end_golden_partner',
     title: '雙星並肩・黃金年代',
-    subtitle: '與林晴攜手走過半世紀',
+    subtitle: '與摯愛伴侶攜手走過半世紀',
     category: '正道',
     karmaReward: 45,
-    description: '你不僅在專業領域站上頂峰，更守住了從小到大的承諾。',
+    description: '你不僅在專業領域站上頂峰，更守住了從年少到白頭的深厚承諾。',
     epilogue:
-      '退休那年，你和林晴在淡水河畔買了間看得到夕陽的小屋。桌上擺著泛黃的畢業照與獎盃，你們常笑著聊起國中教室裡那場差點改變彼此命運的考試。',
+      '退休那年，你們在淡水河畔買了間看得到夕陽的小屋。桌上擺著泛黃的合照與獎盃，你們常笑著聊起當年各自青澀卻真誠的模樣。',
   },
   {
     id: 'end_industry_leader',
