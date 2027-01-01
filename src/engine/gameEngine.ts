@@ -1,0 +1,305 @@
+import type {
+  ChoiceEffects,
+  CompanionId,
+  GameMode,
+  GameState,
+  MetaSave,
+  NgPerkId,
+  StatKey,
+  StoryChoice,
+  StoryNode,
+} from '../types/game';
+import { ACHIEVEMENTS, ENDINGS } from '../data/endings';
+
+const META_STORAGE_KEY = 'life_crossroads_meta_v1';
+
+const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
+
+export function loadMetaSave(): MetaSave {
+  try {
+    const raw = localStorage.getItem(META_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<MetaSave>;
+      return {
+        playCount: parsed.playCount ?? 0,
+        karmaPoints: parsed.karmaPoints ?? 0,
+        unlockedEndings: parsed.unlockedEndings ?? [],
+        unlockedAchievements: parsed.unlockedAchievements ?? [],
+        unlockedPerks: parsed.unlockedPerks ?? [],
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return {
+    playCount: 0,
+    karmaPoints: 0,
+    unlockedEndings: [],
+    unlockedAchievements: [],
+    unlockedPerks: [],
+  };
+}
+
+export function saveMetaSave(meta: MetaSave): void {
+  try {
+    localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function unlockNgPerk(meta: MetaSave, perkId: NgPerkId, cost: number): MetaSave | null {
+  if (meta.unlockedPerks.includes(perkId) || meta.karmaPoints < cost) return null;
+  const updated: MetaSave = {
+    ...meta,
+    karmaPoints: meta.karmaPoints - cost,
+    unlockedPerks: [...meta.unlockedPerks, perkId],
+  };
+  saveMetaSave(updated);
+  return updated;
+}
+
+export function createNewGame(
+  playerName: string,
+  mode: GameMode,
+  activePerks: NgPerkId[],
+  startNodeId: string,
+): GameState {
+  const state: GameState = {
+    playerName: playerName.trim() || '林小路',
+    mode,
+    currentNodeId: startNodeId,
+    age: 6,
+    stats: {
+      skill: 20,
+      hp: 85,
+      rep: 30,
+      shadow: 5,
+      cash: 500,
+    },
+    companions: {
+      lin_qing: 20,
+      teacher_chen: 10,
+      brother_hao: 0,
+      senpai_wu: 0,
+    },
+    skills: [],
+    items: [],
+    flags: {},
+    activePerks,
+    history: [],
+    endingId: null,
+    newlyUnlockedAchievements: [],
+  };
+
+  if (activePerks.includes('perk_iron_will')) {
+    state.skills.push('self_control');
+    state.stats.shadow = clamp(state.stats.shadow - 5, 0, 100);
+  }
+  if (activePerks.includes('perk_warm_aura')) {
+    state.stats.rep = clamp(state.stats.rep + 10, 0, 100);
+    state.companions.lin_qing += 15;
+    state.companions.teacher_chen += 15;
+  }
+  if (activePerks.includes('perk_family_fund')) {
+    state.stats.cash += 15000;
+    state.items.push('family_photo');
+  }
+  if (activePerks.includes('perk_quick_mind')) {
+    state.stats.skill = clamp(state.stats.skill + 12, 0, 100);
+    state.stats.hp = clamp(state.stats.hp + 8, 0, 100);
+  }
+
+  return state;
+}
+
+function applyEffects(state: GameState, effects?: ChoiceEffects): GameState {
+  if (!effects) return state;
+
+  const nextStats = { ...state.stats };
+  if (effects.stats) {
+    (Object.keys(effects.stats) as StatKey[]).forEach((key) => {
+      const delta = effects.stats?.[key] ?? 0;
+      if (key === 'cash') {
+        nextStats.cash = nextStats.cash + delta;
+      } else {
+        nextStats[key] = clamp(nextStats[key] + delta, 0, 100);
+      }
+    });
+  }
+
+  const nextCompanions = { ...state.companions };
+  if (effects.companions) {
+    (Object.keys(effects.companions) as CompanionId[]).forEach((cid) => {
+      const delta = effects.companions?.[cid] ?? 0;
+      nextCompanions[cid] = clamp(nextCompanions[cid] + delta, -100, 100);
+    });
+  }
+
+  let nextSkills = [...state.skills];
+  if (effects.addSkills) {
+    effects.addSkills.forEach((s) => {
+      if (!nextSkills.includes(s)) nextSkills.push(s);
+    });
+  }
+  if (effects.removeSkills) {
+    nextSkills = nextSkills.filter((s) => !effects.removeSkills?.includes(s));
+  }
+
+  let nextItems = [...state.items];
+  if (effects.addItems) {
+    effects.addItems.forEach((it) => {
+      if (!nextItems.includes(it)) nextItems.push(it);
+    });
+  }
+  if (effects.removeItems) {
+    nextItems = nextItems.filter((it) => !effects.removeItems?.includes(it));
+  }
+
+  const nextFlags = { ...state.flags, ...(effects.setFlags ?? {}) };
+
+  return {
+    ...state,
+    stats: nextStats,
+    companions: nextCompanions,
+    skills: nextSkills,
+    items: nextItems,
+    flags: nextFlags,
+  };
+}
+
+export function resolveEndingId(state: GameState): string {
+  const { stats, items, flags, companions } = state;
+
+  // 1. 提早或最終觸發的法律／健康悲劇結局
+  if (flags.early_prison_end) return 'end_prison_life';
+  if (flags.early_drug_end || stats.hp <= 0) return 'end_health_collapse';
+
+  // 2. 浪子回頭（曾有前科或深陷暗影，但最終走回正途並重拾生活）
+  if (
+    (items.includes('criminal_record') || flags.was_delinquent) &&
+    flags.redeemed &&
+    stats.rep >= 45
+  ) {
+    return 'end_redemption';
+  }
+
+  // 3. 地下／街頭路線結局
+  if (flags.gang_boss_path && stats.shadow >= 65) {
+    return companions.brother_hao >= 50 ? 'end_street_legend' : 'end_bitter_shadow';
+  }
+  if (items.includes('criminal_record') && !flags.redeemed) {
+    return 'end_marginalized';
+  }
+
+  // 4. 頂尖專業／創業成功路線
+  if (stats.skill >= 75 && stats.cash >= 2500000 && stats.rep >= 60) {
+    return companions.lin_qing >= 60 ? 'end_golden_partner' : 'end_industry_leader';
+  }
+
+  // 5. 教育與公益引路人（高聲望 + 老師高好感）
+  if (stats.rep >= 75 && companions.teacher_chen >= 45) {
+    return 'end_mentor_legacy';
+  }
+
+  // 6. 穩定小康／溫暖陪伴
+  if (stats.hp >= 50 && stats.rep >= 45 && stats.cash >= 300000) {
+    return 'end_warm_ordinary';
+  }
+
+  // 7. 漂泊孤獨／勉強度日
+  return 'end_lonely_drift';
+}
+
+export function stepStory(
+  state: GameState,
+  choice: StoryChoice,
+  nodesById: Record<string, StoryNode>,
+): { nextState: GameState; metaUpdated?: MetaSave } {
+  const currentNode = nodesById[state.currentNodeId];
+  let updated = applyEffects(state, choice.effects);
+
+  const summaryParts: string[] = [];
+  if (choice.effects?.stats?.cash) {
+    const c = choice.effects.stats.cash;
+    summaryParts.push(`現金 ${c > 0 ? '+' : ''}${c.toLocaleString()}`);
+  }
+  if (choice.effects?.addItems?.length) {
+    summaryParts.push(`獲得物品`);
+  }
+  if (choice.effects?.addSkills?.length) {
+    summaryParts.push(`習得特質`);
+  }
+
+  updated.history = [
+    ...updated.history,
+    {
+      nodeId: currentNode.id,
+      age: currentNode.age,
+      stageLabel: currentNode.stageLabel,
+      choiceLabel: choice.label,
+      summary: summaryParts.join('・') || choice.tag || '做出抉擇',
+    },
+  ];
+
+  let nextId = typeof choice.next === 'function' ? choice.next(updated) : choice.next;
+
+  // 在快刷模式下跳過標記為 fastSkip 的過渡節點（直接沿第一個無條件選項前進）
+  let guard = 0;
+  while (
+    updated.mode === 'fast' &&
+    nextId !== 'ENDING' &&
+    nodesById[nextId]?.fastSkip &&
+    guard < 5
+  ) {
+    guard += 1;
+    const skipNode = nodesById[nextId];
+    const autoChoice = skipNode.choices[0];
+    if (!autoChoice) break;
+    nextId = typeof autoChoice.next === 'function' ? autoChoice.next(updated) : autoChoice.next;
+  }
+
+  if (nextId === 'ENDING' || updated.stats.hp <= 0) {
+    const endingId = resolveEndingId(updated);
+    const ending = ENDINGS.find((e) => e.id === endingId) ?? ENDINGS[0];
+    const newlyUnlocked = ACHIEVEMENTS.filter(
+      (ach) => ach.check(updated, ending.id),
+    ).map((a) => a.id);
+
+    const prevMeta = loadMetaSave();
+    const mergedEndings = Array.from(new Set([...prevMeta.unlockedEndings, ending.id]));
+    const newlyUnlockedNewOnly = newlyUnlocked.filter(
+      (id) => !prevMeta.unlockedAchievements.includes(id),
+    );
+    const mergedAchievements = Array.from(
+      new Set([...prevMeta.unlockedAchievements, ...newlyUnlocked]),
+    );
+
+    const newMeta: MetaSave = {
+      playCount: prevMeta.playCount + 1,
+      karmaPoints: prevMeta.karmaPoints + ending.karmaReward + newlyUnlockedNewOnly.length * 10,
+      unlockedEndings: mergedEndings,
+      unlockedAchievements: mergedAchievements,
+      unlockedPerks: prevMeta.unlockedPerks,
+    };
+    saveMetaSave(newMeta);
+
+    return {
+      nextState: {
+        ...updated,
+        endingId: ending.id,
+        newlyUnlockedAchievements: newlyUnlocked,
+      },
+      metaUpdated: newMeta,
+    };
+  }
+
+  const nextNode = nodesById[nextId];
+  return {
+    nextState: {
+      ...updated,
+      currentNodeId: nextId,
+      age: nextNode ? nextNode.age : updated.age,
+    },
+  };
+}
