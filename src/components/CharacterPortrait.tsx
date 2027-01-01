@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import type { GameState, Gender, PortraitId } from '../types/game';
+import { CAREERS } from '../data/careers';
+import type { CareerDomain, GameState, Gender, PortraitId } from '../types/game';
 
 interface Props {
   portrait: PortraitId;
@@ -7,53 +8,77 @@ interface Props {
   state?: GameState;
 }
 
+const DOMAIN_STYLE: Record<CareerDomain, { label: string; color: string }> = {
+  tech: { label: '科技工程', color: '#38bdf8' },
+  medical: { label: '白袍醫療', color: '#34d399' },
+  law_pol: { label: '法政殿堂', color: '#a78bfa' },
+  biz: { label: '商海金融', color: '#fbbf24' },
+  creative: { label: '文創光影', color: '#f472b6' },
+  trades: { label: '匠心技職', color: '#fb923c' },
+  public: { label: '公職紀律', color: '#2dd4bf' },
+  shadow: { label: '暗影街頭', color: '#f43f5e' },
+};
+
 export function getProtagonistPortraitInfo(
   gender: Gender,
   age: number,
   shadow: number,
   flags: Record<string, boolean | string | number>,
-): { src: string; badge: string; filter?: string; borderColor: string } {
+  careerId?: string | null,
+  hp?: number,
+): { src: string; badge: string; subBadge?: string; filter?: string; borderColor: string } {
   const g = gender === 'female' ? 'f' : 'm';
+  const career = careerId ? CAREERS.find((c) => c.id === careerId) : null;
+  const domStyle = career ? DOMAIN_STYLE[career.domain] : null;
+
+  const statusTags: string[] = [];
+  if (flags.entered_politics) statusTags.push('從政');
+  if (flags.married) statusTags.push('已婚');
+  if (flags.divorced) statusTags.push('離異');
+  if (hp !== undefined && hp <= 30) statusTags.push('身心俱疲');
+
+  const subBadge = career
+    ? `${career.name}${statusTags.length ? `・${statusTags.join('/')}` : ''}`
+    : statusTags.join('・') || undefined;
 
   if (age >= 58) {
-    if (gender === 'female') {
-      return {
-        src: './art/portraits/hero_f_elder.jpg',
-        badge: '銀髮晚年',
-        borderColor: '#fbbf24',
-      };
-    }
     return {
-      src: './art/portraits/hero_m_adult.jpg',
+      src: gender === 'female' ? './art/portraits/hero_f_elder.jpg' : './art/portraits/hero_m_adult.jpg',
       badge: '銀髮晚年',
-      filter: 'grayscale(0.38) sepia(0.22) brightness(1.04)',
+      subBadge,
+      filter: gender === 'male' ? 'grayscale(0.38) sepia(0.22) brightness(1.04)' : undefined,
       borderColor: '#fbbf24',
     };
   }
 
   const isRebel =
     !flags.redeemed &&
-    (shadow >= 38 || Boolean(flags.temple_89) || Boolean(flags.gang_boss_path));
+    (shadow >= 38 || Boolean(flags.temple_89) || Boolean(flags.gang_boss_path) || career?.domain === 'shadow');
 
   if (isRebel) {
     return {
       src: `./art/portraits/hero_${g}_rebel.jpg`,
-      badge: '暗影叛逆',
+      badge: career?.domain === 'shadow' ? '街頭暗影' : '暗影叛逆',
+      subBadge,
+      filter: hp !== undefined && hp <= 30 ? 'contrast(1.1) brightness(0.88)' : undefined,
       borderColor: '#f43f5e',
     };
   }
 
-  if (age >= 23) {
+  if (age >= 22) {
     return {
       src: `./art/portraits/hero_${g}_adult.jpg`,
-      badge: flags.redeemed ? '浪子回頭' : '成熟社會人',
-      borderColor: flags.redeemed ? '#f59e0b' : '#38bdf8',
+      badge: flags.redeemed ? '浪子回頭' : domStyle ? domStyle.label : '成熟社會人',
+      subBadge,
+      filter: hp !== undefined && hp <= 30 ? 'saturate(0.75) brightness(0.92)' : undefined,
+      borderColor: flags.redeemed ? '#f59e0b' : domStyle?.color ?? '#38bdf8',
     };
   }
 
   return {
     src: `./art/portraits/hero_${g}_young.jpg`,
-    badge: '青春年少',
+    badge: age <= 12 ? '純真童年' : '青春年少',
+    subBadge,
     borderColor: '#38bdf8',
   };
 }
@@ -85,6 +110,8 @@ export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state })
       state.age,
       state.stats.shadow,
       state.flags,
+      state.careerId,
+      state.stats.hp,
     );
     return (
       <div className="vn-hero-card" style={{ borderColor: info.borderColor }}>
@@ -94,7 +121,8 @@ export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state })
           style={info.filter ? { filter: info.filter } : undefined}
         />
         <div className="vn-hero-card-tag" style={{ backgroundColor: info.borderColor }}>
-          {state.playerName}・{info.badge}
+          <div>{state.playerName}・{info.badge}</div>
+          {info.subBadge && <small style={{ display: 'block', fontSize: '0.68rem', opacity: 0.9 }}>{info.subBadge}</small>}
         </div>
       </div>
     );
@@ -143,13 +171,6 @@ export const CharacterPortrait: React.FC<Props> = ({ portrait, speaker, state })
           <path d="M90 190 L110 232 L130 190 Z" fill="#f8fafc" opacity="0.85" />
         ) : null}
         <circle cx="110" cy="112" r="46" fill={`url(#grad-${npcKey})`} />
-        {npcKey === 'su_yuqing' && (
-          <path
-            d="M60 112 C60 60, 160 60, 160 112 C160 152, 170 186, 152 198 L142 154 C142 125, 78 125, 78 154 L68 198 C50 186, 60 152, 60 112 Z"
-            fill={theme.secondary}
-            opacity="0.95"
-          />
-        )}
         {npcKey === 'brother_hao' && (
           <>
             <path d="M70 90 L86 64 L110 74 L136 62 L152 90 Z" fill="#7f1d1d" opacity="0.9" />

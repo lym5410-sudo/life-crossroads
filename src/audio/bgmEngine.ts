@@ -1,10 +1,21 @@
-export type BgmTrack = 'warm' | 'hopeful' | 'tense' | 'dark' | 'nostalgic';
+export type BgmTrack =
+  | 'warm'
+  | 'hopeful'
+  | 'romance'
+  | 'workplace'
+  | 'tense'
+  | 'dark'
+  | 'politics'
+  | 'nostalgic';
 
 export const BGM_LABELS: Record<BgmTrack, string> = {
   warm: '♪ 晨光微風',
   hopeful: '♪ 青春夏夜',
+  romance: '♪ 心動微光',
+  workplace: '♪ 城市脈動',
   tense: '♪ 暴風前夕',
   dark: '♪ 暗巷鼓聲',
+  politics: '♪ 權力殿堂',
   nostalgic: '♪ 黃昏彼岸',
 };
 
@@ -17,7 +28,6 @@ interface TrackConfig {
   volume: number;
 }
 
-// 頻率表（Hz）
 const N = {
   C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94,
   C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88,
@@ -41,6 +51,22 @@ const TRACKS: Record<BgmTrack, TrackConfig> = {
     bass: [N.G3, 0, N.D3, 0, N.E3, 0, N.B3, 0, N.C3, 0, N.G3, 0, N.D3, 0, N.G3, 0],
     volume: 0.085,
   },
+  romance: {
+    tempoMs: 460,
+    wave: 'sine',
+    bassWave: 'sine',
+    notes: [N.E5, N.D5, N.C5, N.B4, N.A4, N.C5, N.E5, N.G5, N.F5, N.E5, N.D5, N.C5, N.B4, N.D5, N.G5, 0],
+    bass: [N.C3, 0, 0, 0, N.A3, 0, 0, 0, N.F3, 0, 0, 0, N.G3, 0, 0, 0],
+    volume: 0.085,
+  },
+  workplace: {
+    tempoMs: 280,
+    wave: 'triangle',
+    bassWave: 'triangle',
+    notes: [N.E4, N.G4, N.B4, N.E5, N.D5, N.B4, N.G4, N.E4, N.C5, N.B4, N.A4, N.G4, N.F4, N.A4, N.D5, N.B4],
+    bass: [N.E3, 0, N.E3, 0, N.D3, 0, N.D3, 0, N.C3, 0, N.C3, 0, N.B3, 0, N.B3, 0],
+    volume: 0.075,
+  },
   tense: {
     tempoMs: 340,
     wave: 'sawtooth',
@@ -56,6 +82,14 @@ const TRACKS: Record<BgmTrack, TrackConfig> = {
     notes: [N.D4, 0, N.F4, N.A4, N.D4, 0, N.E4, N.F4, N.C4, 0, N.E4, N.G4, N.A3, 0, N.D4, 0],
     bass: [N.D3, 0, N.D3, 0, N.D3, 0, N.C3, 0, N.C3, 0, N.C3, 0, N.A3, 0, N.D3, 0],
     volume: 0.038,
+  },
+  politics: {
+    tempoMs: 380,
+    wave: 'sawtooth',
+    bassWave: 'sine',
+    notes: [N.D4, N.A4, N.F4, N.D4, N.G4, N.D5, N.B4, N.G4, N.E4, N.B4, N.G4, N.E4, N.A4, N.E5, N.C5, N.A4],
+    bass: [N.D3, 0, N.D3, 0, N.G3, 0, N.G3, 0, N.E3, 0, N.E3, 0, N.A3, 0, N.A3, 0],
+    volume: 0.045,
   },
   nostalgic: {
     tempoMs: 560,
@@ -122,7 +156,7 @@ class BgmManager {
         const gain = ctx.createGain();
         const filter = ctx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.value = track === 'dark' || track === 'tense' ? 1200 : 2400;
+        filter.frequency.value = track === 'dark' || track === 'tense' || track === 'politics' ? 1200 : 2400;
 
         osc.type = cfg.wave;
         osc.frequency.setValueAtTime(freq, now);
@@ -168,18 +202,19 @@ class BgmManager {
   public isMuted(): boolean {
     return this.muted;
   }
-
-  public getCurrentTrack(): BgmTrack | null {
-    return this.currentTrack;
-  }
 }
 
 export const bgmEngine = new BgmManager();
 
-export function resolveBgmTrack(mood?: string, age?: number, bg?: string): BgmTrack {
+export function resolveBgmTrack(mood?: string, age?: number, bg?: string, stageLabel?: string): BgmTrack {
   if (bg === 'seaside' || (age !== undefined && age >= 60)) return 'nostalgic';
-  if (mood === 'dark' || bg === 'temple') return 'dark';
-  if (mood === 'tense' || bg === 'court') return 'tense';
-  if (mood === 'hopeful') return 'hopeful';
+  if (bg === 'parliament' || (stageLabel && stageLabel.includes('政'))) return 'politics';
+  if (bg === 'prison' || bg === 'temple' || mood === 'dark') return 'dark';
+  if (bg === 'court' || bg === 'hospital' || mood === 'tense') return 'tense';
+  if (bg === 'banquet' || (stageLabel && (stageLabel.includes('戀') || stageLabel.includes('婚') || stageLabel.includes('新生命')))) {
+    return 'romance';
+  }
+  if (bg === 'office') return 'workplace';
+  if (mood === 'hopeful' || bg === 'campus_night') return 'hopeful';
   return 'warm';
 }

@@ -28,10 +28,14 @@ export type ItemId =
 export type SceneBg =
   | 'bedroom'
   | 'classroom'
+  | 'campus_night'
   | 'alley'
   | 'temple'
   | 'court'
+  | 'prison'
   | 'office'
+  | 'banquet'
+  | 'parliament'
   | 'hospital'
   | 'seaside';
 

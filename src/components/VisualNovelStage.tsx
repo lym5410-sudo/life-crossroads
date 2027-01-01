@@ -48,10 +48,14 @@ interface Props {
 const BG_MAP: Record<SceneBg, string> = {
   bedroom: './art/seaside.jpg',
   classroom: './art/classroom.jpg',
+  campus_night: './art/classroom.jpg',
   alley: './art/alley.jpg',
   temple: './art/temple.jpg',
   court: './art/court.jpg',
+  prison: './art/court.jpg',
   office: './art/office.jpg',
+  banquet: './art/office.jpg',
+  parliament: './art/court.jpg',
   hospital: './art/office.jpg',
   seaside: './art/seaside.jpg',
 };
@@ -68,7 +72,7 @@ export const VisualNovelStage: React.FC<Props> = ({
   const fullText = typeof node.text === 'function' ? node.text(state) : node.text;
   const [displayedLen, setDisplayedLen] = useState(0);
   const [drawer, setDrawer] = useState<'none' | 'profile' | 'history'>('none');
-  const track = resolveBgmTrack(node.mood, state.age, node.bg);
+  const track = resolveBgmTrack(node.mood, state.age, node.bg, node.stageLabel);
 
   useEffect(() => {
     setDisplayedLen(0);
@@ -92,6 +96,8 @@ export const VisualNovelStage: React.FC<Props> = ({
     state.age,
     state.stats.shadow,
     state.flags,
+    state.careerId,
+    state.stats.hp,
   );
 
   const visibleChoices = node.choices.filter(
@@ -100,7 +106,7 @@ export const VisualNovelStage: React.FC<Props> = ({
 
   return (
     <div
-      className={`vn-stage mood-${node.mood ?? 'calm'}`}
+      className={`vn-stage mood-${node.mood ?? 'calm'} bg-${node.bg}`}
       style={{ backgroundImage: `url(${BG_MAP[node.bg]})` }}
     >
       <div className="vn-vignette" />
@@ -180,7 +186,12 @@ export const VisualNovelStage: React.FC<Props> = ({
             className="vn-hero-card-tag"
             style={{ backgroundColor: heroInfo.borderColor }}
           >
-            {state.playerName}・{heroInfo.badge}
+            <div>{state.playerName}・{heroInfo.badge}</div>
+            {heroInfo.subBadge && (
+              <small style={{ display: 'block', fontSize: '0.72rem', opacity: 0.9 }}>
+                {heroInfo.subBadge}
+              </small>
+            )}
           </div>
         </div>
 

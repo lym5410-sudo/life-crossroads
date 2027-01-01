@@ -45,7 +45,7 @@ export function App() {
     const nextNodeId =
       gameState.currentNodeId === 'n_midlife_job_change'
         ? 'n_parent_illness'
-        : 'n_first_job';
+        : 'n_credit_card_debt';
     const { nextState, metaUpdated } = selectCareer(
       gameState,
       career,
