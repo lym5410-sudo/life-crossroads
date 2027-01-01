@@ -511,7 +511,7 @@ export const STORY_NODES: StoryNode[] = [
           companions: { teacher_chen: 15, lin_qing: 12 },
           setFlags: { redeemed: true },
         },
-        next: 'n_midlife_cross',
+        next: 'n_romance',
       },
       {
         id: 'c_excon_back',
@@ -547,7 +547,7 @@ export const STORY_NODES: StoryNode[] = [
           companions: { senpai_wu: 20 },
           addSkills: ['eloquence'],
         },
-        next: 'n_career_crisis',
+        next: 'n_romance',
       },
       {
         id: 'c_job_balance',
@@ -557,6 +557,54 @@ export const STORY_NODES: StoryNode[] = [
         effects: {
           stats: { hp: 10, cash: 90000, rep: 4 },
           companions: { senpai_wu: 5 },
+        },
+        next: 'n_romance',
+      },
+    ],
+  },
+  {
+    id: 'n_romance',
+    age: 26,
+    stageLabel: '戀愛與心動・26歲',
+    bg: 'alley',
+    speaker: '林晴',
+    portrait: 'lin_qing',
+    mood: 'hopeful',
+    text: '二十六歲的夏夜，微風吹過街角咖啡廳。看著身邊走過無數次的那個人，或手機裡朋友介紹的相親對象，你開始思考感情在人生中的位置。',
+    choices: [
+      {
+        id: 'c_rom_lin',
+        label: '鼓起勇氣向林晴告白，正式牽起彼此的手',
+        tag: '正道',
+        hint: '需林晴好感 ≥ 15｜林晴好感 +25、進入穩定交往',
+        condition: (s) => s.companions.lin_qing >= 15,
+        lockedReason: '林晴好感度不足 15',
+        effects: {
+          stats: { rep: 6, cash: -12000 },
+          companions: { lin_qing: 25 },
+          setFlags: { in_relationship: true, partner_lin: true },
+        },
+        next: 'n_career_crisis',
+      },
+      {
+        id: 'c_rom_date',
+        label: '透過朋友介紹認識新對象，開始一段務實的戀愛',
+        tag: '日常',
+        hint: '現金 -10,000、體力 +4、進入戀愛關係',
+        effects: {
+          stats: { cash: -10000, hp: 4 },
+          setFlags: { in_relationship: true },
+        },
+        next: 'n_career_crisis',
+      },
+      {
+        id: 'c_rom_single',
+        label: '「現在只想拚事業／顧好自己！」婉拒曖昧保持單身',
+        tag: '日常',
+        hint: '學識 +6、現金 +25,000、走單身路線',
+        effects: {
+          stats: { skill: 6, cash: 25000 },
+          setFlags: { in_relationship: false },
         },
         next: 'n_career_crisis',
       },
@@ -570,7 +618,7 @@ export const STORY_NODES: StoryNode[] = [
     speaker: '吳前輩',
     portrait: 'senpai_wu',
     mood: 'tense',
-    text: '三十歲那年，公司爆發內部採購回扣醜聞，高層暗示只要你幫忙簽署一份假驗收單，就能分到一大筆封口費並升任經理；而林晴剛好也在這天約你吃飯。',
+    text: '三十歲那年，公司爆發內部採購回扣醜聞，高層暗示只要你幫忙簽署一份假驗收單，就能分到一大筆封口費並升任經理；而你正站在人生最關鍵的十字路口。',
     choices: [
       {
         id: 'c_crisis_whistle',
@@ -583,7 +631,7 @@ export const STORY_NODES: StoryNode[] = [
           stats: { cash: 1200000, rep: 18, skill: 10 },
           companions: { lin_qing: 18, senpai_wu: 15 },
         },
-        next: 'n_midlife_cross',
+        next: (s) => (s.flags.in_relationship ? 'n_marriage' : 'n_midlife_cross'),
       },
       {
         id: 'c_crisis_bribe',
@@ -596,7 +644,7 @@ export const STORY_NODES: StoryNode[] = [
           addItems: ['criminal_record'],
           setFlags: { white_collar_crime: true },
         },
-        next: 'n_midlife_cross',
+        next: (s) => (s.flags.in_relationship ? 'n_marriage' : 'n_midlife_cross'),
       },
       {
         id: 'c_crisis_resign',
@@ -605,6 +653,129 @@ export const STORY_NODES: StoryNode[] = [
         hint: '現金 +250,000、體力 +6、聲望 +6',
         effects: {
           stats: { cash: 250000, hp: 6, rep: 6 },
+        },
+        next: (s) => (s.flags.in_relationship ? 'n_marriage' : 'n_midlife_cross'),
+      },
+    ],
+  },
+  {
+    id: 'n_marriage',
+    age: 31,
+    stageLabel: '婚姻抉擇・31歲',
+    bg: 'seaside',
+    speaker: '伴侶',
+    portrait: 'lin_qing',
+    mood: 'warm',
+    text: '交往幾年後，雙方家長開始催促婚事。看著桌上的婚戒目錄與租屋處的日常開銷，你們必須決定是否要簽下那張結婚證書。',
+    choices: [
+      {
+        id: 'c_marry_yes',
+        label: '舉辦溫馨婚禮，許下「執子之手」的承諾步入婚姻',
+        tag: '正道',
+        hint: '現金 -180,000（婚禮與成家）、聲望 +10、標記「已婚」',
+        effects: {
+          stats: { cash: -180000, rep: 10 },
+          companions: { lin_qing: 15 },
+          setFlags: { married: true },
+        },
+        next: 'n_parenthood',
+      },
+      {
+        id: 'c_marry_no',
+        label: '對婚姻感到恐懼而退縮，兩人和平分手退回朋友',
+        tag: '日常',
+        hint: '保留自由與現金，不進入婚姻線',
+        effects: {
+          stats: { hp: -4 },
+          companions: { lin_qing: -15 },
+          setFlags: { married: false, in_relationship: false },
+        },
+        next: 'n_midlife_cross',
+      },
+    ],
+  },
+  {
+    id: 'n_parenthood',
+    age: 34,
+    stageLabel: '新生命到來・34歲',
+    bg: 'bedroom',
+    speaker: '伴侶',
+    portrait: 'lin_qing',
+    mood: 'warm',
+    text: '婚後第三年，你們面對人生最現實的課題：是否要生小孩？房租、保母費與睡眠不足的夜晚近在眼前，但嬰兒床上的小生命又讓人無比動容。',
+    choices: [
+      {
+        id: 'c_child_yes',
+        label: '迎接寶寶誕生！扛起奶粉、托育與教育的甜蜜重擔',
+        tag: '正道',
+        hint: '現金 -220,000、體力 -10、聲望 +10、標記「育有子女」',
+        effects: {
+          stats: { cash: -220000, hp: -10, rep: 10 },
+          setFlags: { has_child: true },
+        },
+        next: 'n_divorce_crisis',
+      },
+      {
+        id: 'c_child_dink',
+        label: '協議當「頂客族」，把時間與存款留給兩人世界',
+        tag: '日常',
+        hint: '現金 +120,000、體力 +6',
+        effects: {
+          stats: { cash: 120000, hp: 6 },
+          setFlags: { has_child: false },
+        },
+        next: 'n_divorce_crisis',
+      },
+    ],
+  },
+  {
+    id: 'n_divorce_crisis',
+    age: 38,
+    stageLabel: '婚姻風暴・38歲',
+    bg: 'classroom',
+    speaker: '伴侶',
+    portrait: 'lin_qing',
+    mood: 'tense',
+    text: (s) =>
+      s.flags.white_collar_crime || s.stats.shadow >= 45
+        ? '你的灰色金流與長年冷戰終於引爆了家裡的爭吵。伴侶把離婚協議書放在桌上，眼眶泛紅地問你這段婚姻還要不要繼續。'
+        : '柴米油鹽、長輩壓力與工作加班磨光了彼此的耐心。三十八歲的深夜，客廳陷入死寂，你們面對「修補關係」或「離婚分開」的重大抉擇。',
+    choices: [
+      {
+        id: 'c_divorce_repair',
+        label: '預約婚姻諮商並調整工作工時，誠實修復彼此的裂痕',
+        tag: '救贖',
+        hint: '現金 -40,000、聲望 +10、暗影 -8、維繫家庭完整',
+        effects: {
+          stats: { cash: -40000, rep: 10, shadow: -8, hp: 4 },
+          companions: { lin_qing: 15 },
+          setFlags: { divorced: false },
+        },
+        next: 'n_midlife_cross',
+      },
+      {
+        id: 'c_divorce_custody',
+        label: '簽字離婚並全力爭取孩子撫養權，成為獨立單親家長',
+        tag: '風險',
+        hint: '需「育有子女」｜現金 -150,000、體力 -12、開啟單親結局線',
+        condition: (s) => Boolean(s.flags.has_child),
+        hideWhenLocked: true,
+        effects: {
+          stats: { cash: -150000, hp: -12, rep: 6 },
+          companions: { lin_qing: -30 },
+          setFlags: { divorced: true, married: false, custody_won: true },
+        },
+        next: 'n_midlife_cross',
+      },
+      {
+        id: 'c_divorce_split',
+        label: '承認彼此不再適合，平靜簽字離婚各自重新出發',
+        tag: '日常',
+        hint: '現金 -100,000（財產分配）、開啟「離婚重生」路線',
+        effects: {
+          stats: { cash: -100000, rep: 2 },
+          companions: { lin_qing: -25 },
+          setFlags: { divorced: true, married: false, custody_won: false },
         },
         next: 'n_midlife_cross',
       },

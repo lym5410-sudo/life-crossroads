@@ -111,6 +111,26 @@ export const ENDINGS: EndingDef[] = [
     epilogue:
       '加護病房的監視器發出規律卻冰冷的嗶嗶聲。你想再吸一口自由的空氣，卻發現連抬起手的力氣都已經耗盡。',
   },
+  {
+    id: 'end_single_parent',
+    title: '單親守望・為愛剛強',
+    subtitle: '一個人撐起一個家，把所有溫柔都留給孩子',
+    category: '救贖',
+    karmaReward: 35,
+    description: '經歷婚姻破裂與離婚官司後，你獨自扛起撫養孩子的責任，在現實中咬牙前行。',
+    epilogue:
+      '孩子的畢業典禮上，他把花束塞進你懷裡說：「這些年辛苦了。」你紅著眼眶笑出來，所有的委屈與疲憊都在這一刻有了答案。',
+  },
+  {
+    id: 'end_divorced_restart',
+    title: '離婚重生・各自安好',
+    subtitle: '承認不適合也是一種勇氣，後半生為自己而活',
+    category: '平淡',
+    karmaReward: 30,
+    description: '你在中年選擇結束一段消耗彼此的婚姻，重新整理生活、找回久違的平靜。',
+    epilogue:
+      '簽下離婚協議書那天外頭下著小雨，但幾年後你搬進採光良好的小公寓，學會一個人煮咖啡、旅行與對自己溫柔。',
+  },
 ];
 
 export const ACHIEVEMENTS: AchievementDef[] = [
@@ -120,6 +140,20 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     description: '完成第一輪《人生十字路》完整旅程。',
     icon: '🌱',
     check: () => true,
+  },
+  {
+    id: 'ach_happy_family',
+    title: '執子之手',
+    description: '步入婚姻並迎來新生命，且未走上離婚收場。',
+    icon: '💍',
+    check: (s) => Boolean(s.flags.married && s.flags.has_child && !s.flags.divorced),
+  },
+  {
+    id: 'ach_divorce_storm',
+    title: '破碎與重生',
+    description: '經歷婚姻危機並做出離婚的抉擇。',
+    icon: '💔',
+    check: (s) => Boolean(s.flags.divorced),
   },
   {
     id: 'ach_model_student',

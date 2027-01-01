@@ -202,6 +202,14 @@ export function resolveEndingId(state: GameState): string {
     return 'end_mentor_legacy';
   }
 
+  // 5.5 單親守望 / 離婚重生
+  if (flags.divorced && flags.has_child && flags.custody_won) {
+    return 'end_single_parent';
+  }
+  if (flags.divorced && stats.rep >= 40) {
+    return 'end_divorced_restart';
+  }
+
   // 6. 穩定小康／溫暖陪伴
   if (stats.hp >= 50 && stats.rep >= 45 && stats.cash >= 300000) {
     return 'end_warm_ordinary';
