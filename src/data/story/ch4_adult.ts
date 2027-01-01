@@ -1,4 +1,5 @@
 import type { StoryNode } from '../../types/game';
+import { weaveMidlifeLayoff } from '../../engine/narrativeWeaver';
 
 export const CH4_NODES: StoryNode[] = [
   {
@@ -474,7 +475,7 @@ export const CH4_NODES: StoryNode[] = [
     speaker: '吳前輩',
     portrait: 'senpai_wu',
     mood: 'tense',
-    text: '產業劇烈洗牌，你的公司或合作夥伴突然縮編裁員。四十五歲的年紀在求職市場顯得尷尬，體力也不比當年。面對突如其來的空窗期，你怎麼應對？',
+    text: (s) => weaveMidlifeLayoff(s),
     choices: [
       {
         id: 'c_lay_reselect',

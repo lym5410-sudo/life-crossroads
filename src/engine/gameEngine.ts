@@ -8,6 +8,7 @@ import type {
   StoryChoice,
   StoryNode,
 } from '../types/game';
+import { CAREERS } from '../data/careers';
 import { ACHIEVEMENTS, ENDINGS } from '../data/endings';
 
 const META_STORAGE_KEY = 'life_crossroads_meta_v1';
@@ -226,19 +227,24 @@ function applyEffects(state: GameState, effects?: ChoiceEffects): GameState {
 
 export function resolveEndingId(state: GameState): string {
   const { stats, items, flags, companions } = state;
+  const domain =
+    CAREERS.find((c) => c.id === state.careerId)?.domain ??
+    (flags.gang_boss_path ? 'shadow' : 'trades');
+
+  const pick = (arch: string) => `${arch}__${domain}`;
 
   // 1. 提早或最終觸發的法律／健康悲劇結局
-  if (flags.impeached_prison) return 'end_impeached_politician';
-  if (flags.early_prison_end) return 'end_prison_life';
-  if (flags.early_drug_end || stats.hp <= 0) return 'end_health_collapse';
+  if (flags.impeached_prison) return pick('end_impeached_politician');
+  if (flags.early_prison_end) return pick('end_prison_life');
+  if (flags.early_drug_end || stats.hp <= 0) return pick('end_health_collapse');
 
   // 1.5 政壇光明與腐敗結局
   if (flags.entered_politics) {
     if (flags.corrupt_politician || stats.shadow >= 55) {
-      return 'end_corrupt_tycoon';
+      return pick('end_corrupt_tycoon');
     }
     if (stats.rep >= 65) {
-      return 'end_clean_statesman';
+      return pick('end_clean_statesman');
     }
   }
 
@@ -248,44 +254,44 @@ export function resolveEndingId(state: GameState): string {
     flags.redeemed &&
     stats.rep >= 45
   ) {
-    return 'end_redemption';
+    return pick('end_redemption');
   }
 
   // 3. 地下／街頭路線結局
   if (flags.gang_boss_path && stats.shadow >= 65) {
-    return companions.brother_hao >= 50 ? 'end_street_legend' : 'end_bitter_shadow';
+    return companions.brother_hao >= 50 ? pick('end_street_legend') : pick('end_bitter_shadow');
   }
   if (items.includes('criminal_record') && !flags.redeemed) {
-    return 'end_marginalized';
+    return pick('end_marginalized');
   }
 
   // 4. 頂尖專業／創業成功路線
   if (stats.skill >= 75 && stats.cash >= 2500000 && stats.rep >= 60) {
     return (companions.su_yuqing >= 60 || companions.zhou_zixuan >= 60) && !flags.divorced
-      ? 'end_golden_partner'
-      : 'end_industry_leader';
+      ? pick('end_golden_partner')
+      : pick('end_industry_leader');
   }
 
   // 5. 教育與公益引路人（高聲望 + 老師高好感）
   if (stats.rep >= 75 && companions.teacher_chen >= 45) {
-    return 'end_mentor_legacy';
+    return pick('end_mentor_legacy');
   }
 
   // 5.5 單親守望 / 離婚重生
   if (flags.divorced && flags.has_child && flags.custody_won) {
-    return 'end_single_parent';
+    return pick('end_single_parent');
   }
   if (flags.divorced && stats.rep >= 40) {
-    return 'end_divorced_restart';
+    return pick('end_divorced_restart');
   }
 
   // 6. 穩定小康／溫暖陪伴
   if (stats.hp >= 50 && stats.rep >= 45 && stats.cash >= 300000) {
-    return 'end_warm_ordinary';
+    return pick('end_warm_ordinary');
   }
 
   // 7. 漂泊孤獨／勉強度日
-  return 'end_lonely_drift';
+  return pick('end_lonely_drift');
 }
 
 export function selectCareer(

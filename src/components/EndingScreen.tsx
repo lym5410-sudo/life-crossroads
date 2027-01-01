@@ -1,6 +1,6 @@
-import React from 'react';
-import { Award, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
-import { ACHIEVEMENTS, ENDINGS } from '../data/endings';
+import React, { useState } from 'react';
+import { Award, BookOpen, Clock, RotateCcw, Sparkles } from 'lucide-react';
+import { ACHIEVEMENTS, ENDINGS, composeCausalEpilogue } from '../data/endings';
 import { STAT_META } from '../data/metadata';
 import type { GameState, StatKey } from '../types/game';
 
@@ -15,7 +15,9 @@ export const EndingScreen: React.FC<Props> = ({
   onRestart,
   onOpenGallery,
 }) => {
+  const [showLog, setShowLog] = useState(false);
   const ending = ENDINGS.find((e) => e.id === state.endingId) ?? ENDINGS[0];
+  const causalText = composeCausalEpilogue(ending, state);
   const unlockedAchs = ACHIEVEMENTS.filter((a) =>
     state.newlyUnlockedAchievements.includes(a.id),
   );
@@ -29,7 +31,7 @@ export const EndingScreen: React.FC<Props> = ({
       <div className="ending-card">
         <div className="ending-header">
           <span className={`cat-pill cat-${ending.category}`}>
-            {ending.category}結局
+            {ending.category}結局（128 種結局之一）
           </span>
           <h1>{ending.title}</h1>
           <p className="ending-subtitle">{ending.subtitle}</p>
@@ -37,7 +39,7 @@ export const EndingScreen: React.FC<Props> = ({
 
         <div className="ending-epilogue">
           <p className="ending-desc">{ending.description}</p>
-          <blockquote>{ending.epilogue}</blockquote>
+          <blockquote style={{ whiteSpace: 'pre-line' }}>{causalText}</blockquote>
         </div>
 
         <div className="ending-stats-grid">
@@ -79,12 +81,38 @@ export const EndingScreen: React.FC<Props> = ({
           )}
         </div>
 
+        <div>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ width: '100%' }}
+            onClick={() => setShowLog((v) => !v)}
+          >
+            <Clock size={16} /> {showLog ? '收合本輪人生因果軌跡' : `展開本輪人生因果軌跡（共 ${state.history.length} 筆選擇）`}
+          </button>
+          {showLog && (
+            <div className="timeline-list" style={{ marginTop: 12, maxHeight: 220, overflowY: 'auto' }}>
+              {state.history.map((h, idx) => (
+                <div key={`${h.nodeId}-${idx}`} className="timeline-item">
+                  <div className="timeline-age">{h.age}歲</div>
+                  <div className="timeline-content">
+                    <strong>{h.choiceLabel}</strong>
+                    <span>
+                      {h.stageLabel}・{h.summary}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="ending-actions">
           <button type="button" className="btn-primary" onClick={onRestart}>
             <RotateCcw size={18} /> 回到標題（開啟二周目）
           </button>
           <button type="button" className="btn-secondary" onClick={onOpenGallery}>
-            <BookOpen size={18} /> 查看結局圖鑑
+            <BookOpen size={18} /> 查看 128 結局圖鑑
           </button>
         </div>
       </div>

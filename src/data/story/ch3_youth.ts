@@ -1,4 +1,8 @@
 import type { StoryNode } from '../../types/game';
+import {
+  weaveWorkplaceCrisis,
+  weaveYouthCareerOpening,
+} from '../../engine/narrativeWeaver';
 
 export const CH3_NODES: StoryNode[] = [
   {
@@ -356,12 +360,7 @@ export const CH3_NODES: StoryNode[] = [
     speaker: '吳前輩',
     portrait: 'senpai_wu',
     mood: 'calm',
-    text: (s) =>
-      `進入職場後，吳前輩把一份棘手的客戶專案交給你。${
-        s.gender === 'female'
-          ? '會議室裡幾個男同事私下嘀咕「女生扛不住這案子吧」，讓你心裡暗自燃起一股勝負欲。'
-          : '旁邊同梯都在觀望這是不是一個吃力不討好的火坑。'
-      }`,
+    text: (s) => weaveYouthCareerOpening(s),
     choices: [
       {
         id: 'c_job_grind',
@@ -587,7 +586,7 @@ export const CH3_NODES: StoryNode[] = [
     speaker: '吳前輩',
     portrait: 'senpai_wu',
     mood: 'tense',
-    text: '三十歲這年，公司爆發內部採購回扣醜聞，高層暗示只要你幫忙簽署一份假驗收單，就能分到一大筆封口費並升任經理。你正站在職涯最關鍵的十字路口。',
+    text: (s) => weaveWorkplaceCrisis(s),
     choices: [
       {
         id: 'c_crisis_whistle',

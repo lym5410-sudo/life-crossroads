@@ -1,4 +1,5 @@
 import type { StoryNode } from '../../types/game';
+import { weaveFinalSunset } from '../../engine/narrativeWeaver';
 
 export const CH5_NODES: StoryNode[] = [
   {
@@ -205,8 +206,7 @@ export const CH5_NODES: StoryNode[] = [
     speaker: '旁白',
     portrait: 'protagonist',
     mood: 'warm',
-    text: (s) =>
-      `七十五歲的傍晚，海風輕輕吹過防波堤。你（${s.playerName}）坐在長椅上，看著夕陽緩緩沉入海平面。回首這一生走過的每一個十字路口，你心中浮現最後一個念頭——`,
+    text: (s) => weaveFinalSunset(s),
     choices: [
       {
         id: 'c_final_peace',
