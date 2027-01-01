@@ -212,6 +212,12 @@ function applyEffects(state: GameState, effects?: ChoiceEffects): GameState {
   }
 
   const nextFlags = { ...state.flags, ...(effects.setFlags ?? {}) };
+  if (effects.setFlags?.partner_id) {
+    const pid = effects.setFlags.partner_id;
+    nextFlags.same_sex_partner =
+      (state.gender === 'female' && pid === 'su_yuqing') ||
+      (state.gender === 'male' && pid === 'zhou_zixuan');
+  }
 
   return {
     ...state,
@@ -243,9 +249,7 @@ export function resolveEndingId(state: GameState): string {
     if (flags.corrupt_politician || stats.shadow >= 55) {
       return pick('end_corrupt_tycoon');
     }
-    if (stats.rep >= 65) {
-      return pick('end_clean_statesman');
-    }
+    return pick('end_clean_statesman');
   }
 
   // 2. 浪子回頭（曾有前科或深陷暗影，但最終走回正途並重拾生活）
@@ -258,11 +262,21 @@ export function resolveEndingId(state: GameState): string {
   }
 
   // 3. 地下／街頭路線結局
-  if (flags.gang_boss_path && stats.shadow >= 65) {
+  if (flags.gang_boss_path && stats.shadow >= 60) {
     return companions.brother_hao >= 50 ? pick('end_street_legend') : pick('end_bitter_shadow');
   }
   if (items.includes('criminal_record') && !flags.redeemed) {
     return pick('end_marginalized');
+  }
+
+  // 3.5 同婚相守專屬結局
+  if (flags.same_sex_bliss && !flags.divorced) {
+    return pick('end_same_sex_bliss');
+  }
+
+  // 3.6 單身獨立專線專屬結局
+  if (flags.single_life_path && !flags.married && stats.hp >= 40) {
+    return pick('end_single_free');
   }
 
   // 4. 頂尖專業／創業成功路線

@@ -205,7 +205,7 @@ export const CH3_EXT_NODES: StoryNode[] = [
         label: '受不了低薪誘惑，再次踏回灰色世界',
         hint: '現金 +100,000、暗影 +20',
         effects: { stats: { cash: 100000, shadow: 20, rep: -15 }, setFlags: { gang_boss_path: true, redeemed: false } },
-        next: 'n_midlife_cross',
+        next: 'n_uw_turf_war',
       },
     ],
   },

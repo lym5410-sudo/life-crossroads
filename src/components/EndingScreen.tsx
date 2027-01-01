@@ -31,7 +31,7 @@ export const EndingScreen: React.FC<Props> = ({
       <div className="ending-card">
         <div className="ending-header">
           <span className={`cat-pill cat-${ending.category}`}>
-            {ending.category}結局（128 種結局之一）
+            {ending.category}結局（{ENDINGS.length} 種結局之一）
           </span>
           <h1>{ending.title}</h1>
           <p className="ending-subtitle">{ending.subtitle}</p>
