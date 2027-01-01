@@ -1191,3 +1191,71 @@ button {
     width: 128px;
   }
 }
+
+/* ───────── 全域字體放大優化 ───────── */
+.vn-player-name {
+  font-size: 1.08rem;
+}
+
+.vn-stage-label {
+  font-size: 0.94rem;
+}
+
+.stat-pill {
+  font-size: 0.92rem;
+  padding: 5px 12px;
+}
+
+.hud-btn {
+  font-size: 0.92rem;
+  padding: 7px 14px;
+}
+
+.vn-speaker-plate {
+  font-size: 1rem;
+  padding: 5px 18px;
+}
+
+.vn-dialogue-text {
+  font-size: 1.28rem;
+  line-height: 1.9;
+}
+
+.vn-choice-btn {
+  padding: 15px 20px;
+}
+
+.vn-choice-label {
+  font-size: 1.12rem;
+}
+
+.choice-hint,
+.locked-reason {
+  font-size: 0.9rem;
+}
+
+.title-subtitle {
+  font-size: 1.14rem;
+}
+
+.ending-subtitle {
+  font-size: 1.12rem;
+}
+
+.ending-epilogue {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.muted-text {
+  font-size: 0.96rem;
+}
+
+@media (max-width: 640px) {
+  .vn-dialogue-text {
+    font-size: 1.14rem;
+  }
+  .vn-choice-label {
+    font-size: 1.02rem;
+  }
+}

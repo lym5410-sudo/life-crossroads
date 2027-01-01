@@ -220,11 +220,6 @@ export const VisualNovelStage: React.FC<Props> = ({
                 }}
               >
                 <div className="vn-choice-main">
-                  {choice.tag && (
-                    <span className={`choice-tag tag-${choice.tag}`}>
-                      {choice.tag}
-                    </span>
-                  )}
                   <span className="vn-choice-label">{choice.label}</span>
                 </div>
                 <div className="vn-choice-sub">
